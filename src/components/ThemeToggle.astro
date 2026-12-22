@@ -19,9 +19,9 @@ const { storageKey = 'timskp-theme', label = 'Toggle light/dark theme' } = Astro
   .tk-theme-toggle:hover { border-color: var(--color-border-strong); color: var(--color-fg); }
   .tk-theme-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .tk-theme-toggle :global(svg) { width: 1rem; height: 1rem; }
-  .tk-theme-toggle__moon { display: none; }
-  :global(html[data-theme='light']) .tk-theme-toggle__sun { display: none; }
-  :global(html[data-theme='light']) .tk-theme-toggle__moon { display: block; }
+  .tk-theme-toggle :global(.tk-theme-toggle__moon) { display: none; }
+  :global(html[data-theme='light']) .tk-theme-toggle :global(.tk-theme-toggle__sun) { display: none; }
+  :global(html[data-theme='light']) .tk-theme-toggle :global(.tk-theme-toggle__moon) { display: block; }
 </style>
 
 <script>
