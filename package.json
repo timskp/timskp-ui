@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "keywords": ["astro-component", "withastro", "design-system", "timskp"],
-  "repository": { "type": "git", "url": "git+ssh://git@github.com/luidicardoso/timskp-ui.git" },
+  "repository": { "type": "git", "url": "git+ssh://git@github.com/timskp/timskp-ui.git" },
   "exports": {
     ".": "./src/index.ts",
     "./styles/*": "./src/styles/*",
