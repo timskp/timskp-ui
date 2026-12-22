@@ -1,0 +1,45 @@
+---
+const ICONS = {
+  'arrow-right': { w: 1.75, d: ['M5 12h14', 'm13 6 6 6-6 6'] },
+  'arrow-left': { w: 1.75, d: ['M19 12H5', 'm11 18-6-6 6-6'] },
+  'arrow-up-right': { w: 1.75, d: ['M7 17 17 7', 'M8 7h9v9'] },
+  plus: { w: 2, d: ['M12 5v14', 'M5 12h14'] },
+  minus: { w: 2, d: ['M5 12h14'] },
+  check: { w: 2, d: ['M20 6 9 17l-5-5'] },
+  search: { w: 1.75, d: ['M21 21l-4.3-4.3'], extra: '<circle cx="11" cy="11" r="8"></circle>' },
+  'chevron-down': { w: 1.75, d: ['m6 9 6 6 6-6'] },
+  globe: { w: 1.75, d: ['M3 12h18', 'M12 3a14 14 0 0 1 0 18', 'M12 3a14 14 0 0 0 0 18'], extra: '<circle cx="12" cy="12" r="9"></circle>' },
+  sun: { w: 1.75, d: ['M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'], extra: '<circle cx="12" cy="12" r="4"></circle>' },
+  moon: { w: 1.75, d: ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'] },
+  x: { w: 1.75, d: ['M18 6 6 18', 'm6 6 12 12'] },
+  copy: { w: 1.75, d: ['M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'], extra: '<rect x="9" y="9" width="13" height="13"></rect>' },
+  menu: { w: 1.75, d: ['M4 6h16M4 12h16M4 18h16'] },
+} as const
+
+export type IconName = keyof typeof ICONS
+
+interface Props {
+  name: IconName
+  class?: string
+}
+
+const { name, class: className = 'tk-icon' } = Astro.props
+const icon = ICONS[name]
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={icon.w}
+  stroke-linecap="square"
+  aria-hidden="true"
+>
+  {'extra' in icon && <Fragment set:html={icon.extra} />}
+  {icon.d.map((d) => <path d={d}></path>)}
+</svg>
+
+<style is:global>
+  .tk-icon { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
+</style>

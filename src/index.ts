@@ -1,0 +1,13 @@
+// Prefer deep imports (`@timskp/ui/components/Button.astro`); this barrel is for convenience.
+export { default as Badge } from './components/Badge.astro'
+export { default as Button } from './components/Button.astro'
+export { default as Card } from './components/Card.astro'
+export { default as CopyBlock } from './components/CopyBlock.astro'
+export { default as Faq } from './components/Faq.astro'
+export { default as Footer } from './components/Footer.astro'
+export { default as Header } from './components/Header.astro'
+export { default as Icon } from './components/Icon.astro'
+export { default as ThemeToggle } from './components/ThemeToggle.astro'
+export type { FaqItem } from './components/Faq.astro'
+export type { FooterColumn, FooterLink } from './components/Footer.astro'
+export type { IconName } from './components/Icon.astro'

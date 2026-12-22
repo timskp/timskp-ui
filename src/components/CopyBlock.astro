@@ -1,0 +1,44 @@
+---
+interface Props {
+  code: string
+  label?: string
+  copyLabel?: string
+  copiedLabel?: string
+}
+
+const { code, label = 'code', copyLabel = 'Copy', copiedLabel = 'Copied' } = Astro.props
+const blockId = `copy-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<div class="tk-copy" data-tk-copy>
+  <div class="tk-copy__bar">
+    <span class="tk-copy__label">{label}</span>
+    <button type="button" class="tk-copy__btn" data-tk-copy-btn={blockId} data-copy-label={copyLabel} data-copied-label={copiedLabel}>
+      {copyLabel}
+    </button>
+  </div>
+  <pre class="tk-copy__pre"><code id={blockId}>{code.trim()}</code></pre>
+</div>
+
+<style>
+  .tk-copy { border: 1px solid var(--color-border); background: var(--color-bg); }
+  .tk-copy__bar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-border); background: var(--color-surface); padding: 0.5rem 0.75rem; }
+  .tk-copy__label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-fg-muted); }
+  .tk-copy__btn { border: 1px solid var(--color-border-strong); background: var(--color-muted); color: var(--color-fg); padding: 0.25rem 0.625rem; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+  .tk-copy__btn:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .tk-copy__pre { overflow-x: auto; padding: 1rem; font-size: var(--text-xs); line-height: 1.6; color: var(--color-accent-mint); margin: 0; }
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tk-copy-btn]')
+    if (!btn) return
+    const codeEl = document.getElementById(btn.dataset.tkCopyBtn || '')
+    if (!codeEl) return
+    try {
+      await navigator.clipboard.writeText(codeEl.textContent || '')
+      btn.textContent = btn.dataset.copiedLabel || 'Copied'
+      setTimeout(() => { btn.textContent = btn.dataset.copyLabel || 'Copy' }, 1600)
+    } catch {}
+  })
+</script>

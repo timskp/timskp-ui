@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** Where the logo links to. */
+  homeHref?: string
+  homeLabel?: string
+  fixed?: boolean
+  class?: string
+}
+const { homeHref = '/', homeLabel = 'Home', fixed = true, class: className = '' } = Astro.props
+---
+
+<header class:list={['tk-header', fixed && 'tk-header--fixed', className]}>
+  <div class="tk-header__start">
+    <slot name="start" />
+    <a href={homeHref} class="tk-header__logo" aria-label={homeLabel}><slot name="logo" /></a>
+  </div>
+  <div class="tk-header__nav"><slot /></div>
+  <div class="tk-header__actions"><slot name="actions" /></div>
+</header>
+
+<style>
+  .tk-header { z-index: 40; display: flex; height: var(--header-height); align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--color-border); background: var(--color-bg); padding-inline: 1.5rem; }
+  .tk-header--fixed { position: fixed; inset-inline: 0; top: 0; }
+  .tk-header__start, .tk-header__actions { display: flex; align-items: center; gap: 0.75rem; }
+  .tk-header__actions { gap: 0.5rem; }
+  .tk-header__nav { display: flex; flex: 1; align-items: center; }
+  .tk-header__logo { display: flex; align-items: center; color: inherit; text-decoration: none; }
+  .tk-header__logo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  @media (min-width: 1024px) { .tk-header { padding-left: 1.75rem; padding-right: 2.5rem; } }
+</style>
