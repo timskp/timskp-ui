@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0
+- New `CookieConsent` (banner + preferences dialog), replacing the old standalone `consent.js`. Colors, fonts and motion come from the timui tokens, enter and exit animate (rise and fade, dialog over a darkening scrim), buttons sit on the left, "Reject all" is as easy as "Accept all", options use the timui switch look, and the dialog has Esc, focus trap and focus return. Texts in EN, PT and ES (from `<html lang>`). Storage (`timskp-consent`), Google Consent Mode, the `timskp:consent` event and `[data-open-cookie-prefs]` work as before.
+
 ## 0.8.0
 - New `Wordmark`: the full timskp logo (symbol and name) with the same metallic finish as `BrandMark`, rendered once from the original logo with the chromatic-metal shader (no shader at runtime). `Footer` `mark` now shows it edge to edge on the content margins, flush with the page bottom and cut on the horizontal, with no band or box. The light theme inverts the metal.
 
