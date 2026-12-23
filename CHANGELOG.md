@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.2
+- `CookieConsent`: a site can replace any banner or dialog text through `window.timskpConsentCopy` (per language). Empty values keep the default.
+
 ## 0.11.1
 - Fix: icon paths moved to `social-paths.ts` (0.11.0 failed to build). Includes everything from 0.11.0 below.
 

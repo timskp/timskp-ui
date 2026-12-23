@@ -321,10 +321,28 @@ if (!window.__timskpConsentLoaded) {
   const X_ICON =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
 
+  // A site can replace any text: window.timskpConsentCopy = { pt: { title, text, ..., categories: { analytics: { title, description } } } }.
+  // Missing or empty values keep the default.
+  const getCopy = () => {
+    const lang = getLocale()
+    const custom = window.timskpConsentCopy?.[lang] ?? {}
+    const esc = (v) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+    const pick = (value, fallback) => (typeof value === 'string' && value.trim() ? esc(value) : fallback)
+    const merged = Object.fromEntries(
+      Object.entries(COPY[lang]).map(([key, value]) => [key, typeof value === 'string' ? pick(custom[key], value) : value]),
+    )
+    merged.categories = COPY[lang].categories.map((c) => ({
+      ...c,
+      title: pick(custom.categories?.[c.key]?.title, c.title),
+      description: pick(custom.categories?.[c.key]?.description, c.description),
+    }))
+    return merged
+  }
+
   let currentConsent = readSavedConsent()
 
   const buildUI = (initialConsent) => {
-    const t = COPY[getLocale()]
+    const t = getCopy()
     const host = document.createElement('div')
     host.id = HOST_ID
     const shadow = host.attachShadow({ mode: 'open' })
