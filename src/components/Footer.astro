@@ -1,6 +1,6 @@
 ---
 import Wordmark from './Wordmark.astro'
-import SocialIcon, { type SocialPlatform } from './SocialIcon.astro'
+import SocialIcon, { SOCIAL_PLATFORMS, type SocialPlatform } from './SocialIcon.astro'
 import Icon from './Icon.astro'
 import ArrowIcon from './ArrowIcon.astro'
 
@@ -11,7 +11,7 @@ export interface FooterLink {
   external?: boolean
   /** Greyed out, not clickable. */
   soon?: string | boolean
-  /** Social links: instagram, youtube, threads or github shows the official icon. */
+  /** Social links: a known platform (see SocialIcon) shows the official icon; others show the label. */
   platform?: string
 }
 export interface FooterColumn {
@@ -50,7 +50,7 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
         <div class="flex flex-wrap gap-2 pt-1">
           {socials.map((s) => {
             const platform = (s.platform ?? s.label.toLowerCase()) as SocialPlatform
-            const known = ['instagram', 'youtube', 'threads', 'github'].includes(platform)
+            const known = SOCIAL_PLATFORMS.includes(platform)
             return (
               <a
                 href={s.href}

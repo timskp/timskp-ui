@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0
+- `SocialIcon` now covers X, Facebook, TikTok, Pinterest, Discord, Twitch, Bluesky, Dribbble, Behance and Medium. Unknown platforms keep rendering as a text button.
+
 ## 0.10.0
 - New `SocialIcon` (official Instagram, YouTube, Threads and GitHub marks, Simple Icons CC0). `Footer` socials now render as icon buttons (`platform` or the label picks the icon, the label is the accessible name).
 
