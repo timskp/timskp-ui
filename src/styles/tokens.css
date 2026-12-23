@@ -49,6 +49,7 @@
   --color-ad-flash-border: rgba(0, 204, 119, 0.85);
   --color-ad-flash-ring: rgba(0, 204, 119, 0.25);
   --color-ad-flash-glow: rgba(0, 204, 119, 0.45);
+  --shadow-glow: 0 0 22px -4px rgba(0, 204, 119, 0.55);
 
   /* Typography */
   --font-display: 'Nippo', system-ui, sans-serif;
@@ -67,12 +68,17 @@
 /* Non-color tokens */
 :root {
   --radius: 0; /* the brand is square-cornered */
+  --gutter: 1.5rem; /* left/right page padding: header, body and footer all use it */
   --header-height: 3.5rem;
   --sidebar-width: 15rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
   --duration-base: 220ms;
+}
+
+@media (min-width: 64rem) {
+  :root { --gutter: 2.5rem; }
 }
 
 /* Light theme: neutral paper + deep emerald */
@@ -113,4 +119,5 @@ html[data-theme='light'] {
   --color-ad-flash-border: rgba(0, 122, 71, 0.85);
   --color-ad-flash-ring: rgba(0, 122, 71, 0.22);
   --color-ad-flash-glow: rgba(0, 122, 71, 0.25);
+  --shadow-glow: 0 0 22px -4px rgba(0, 122, 71, 0.45);
 }

@@ -1,4 +1,5 @@
 ---
+import BrandMark from './BrandMark.astro'
 import Icon from './Icon.astro'
 
 export interface FooterLink {
@@ -24,15 +25,17 @@ interface Props {
   class?: string
   /** Extra classes for the bottom row (e.g. room for a floating widget). */
   bottomClass?: string
+  /** Show the big metallic timskp mark at the very end. */
+  mark?: boolean
 }
 
-const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '', bottomClass = '' } = Astro.props
+const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '', bottomClass = '', mark = false } = Astro.props
 const hasBrand = Astro.slots.has('brand') || Boolean(tagline) || socials.length > 0
 const hasGrid = hasBrand || columns.length > 0
 const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.length}, 1fr)` : ''].filter(Boolean).join(' ')
 ---
 
-<footer class:list={['border-t border-border bg-bg px-6 py-12 text-small text-fg-muted lg:px-10', className]}>
+<footer class:list={['border-t border-border bg-bg px-gutter py-12 text-small text-fg-muted', className]}>
   <slot name="top" />
   {hasGrid && (
   <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-(--tk-footer-cols)" style={`--tk-footer-cols:${gridCols}`}>
@@ -79,4 +82,9 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
       <slot name="legal" />
     </div>
   </div>
+  {mark && (
+    <div class="mt-12 flex justify-center">
+      <BrandMark class="max-w-xl" />
+    </div>
+  )}
 </footer>

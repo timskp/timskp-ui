@@ -1,0 +1,24 @@
+---
+/**
+ * The timskp mark, rendered metallic (static image; no shader at runtime).
+ * The artwork is one piece: it is never cropped or split, and it always faces forward.
+ */
+import mark from '../assets/timskp-mark-metal.webp'
+
+interface Props {
+  class?: string
+  alt?: string
+}
+const { class: className = '', alt = 'timskp' } = Astro.props
+---
+
+<img
+  src={mark.src}
+  width={mark.width}
+  height={mark.height}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  draggable="false"
+  class:list={['block h-auto w-full select-none', className]}
+/>

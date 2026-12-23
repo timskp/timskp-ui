@@ -14,7 +14,11 @@ const Tag = href ? 'a' : 'button'
 const attrs = href ? { href, 'aria-disabled': disabled || undefined } : { type, disabled }
 
 const variants = {
-  primary: 'border-primary bg-primary text-primary-fg hover:border-primary-hover hover:bg-primary-hover',
+  // Primary: a light sweep crosses the button and an emerald glow lifts it on hover/focus.
+  primary:
+    'relative overflow-hidden border-primary bg-primary text-primary-fg hover:-translate-y-px hover:border-accent hover:bg-primary-hover hover:shadow-glow focus-visible:shadow-glow ' +
+    'before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/2 before:-translate-x-full before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-primary-fg/25 before:to-transparent before:transition-transform before:duration-700 before:ease-out ' +
+    'hover:before:translate-x-[300%] motion-reduce:transition-none motion-reduce:before:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:before:translate-x-0',
   secondary: 'border-input bg-muted text-fg hover:border-accent hover:text-accent',
   ghost: 'border-transparent bg-transparent text-fg-muted hover:bg-muted hover:text-fg',
 }

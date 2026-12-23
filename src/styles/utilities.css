@@ -1,0 +1,10 @@
+/* Tailwind utilities backed by timui tokens. Imported by index.css (needs Tailwind v4). */
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+@utility pl-gutter {
+  padding-left: var(--gutter);
+}
+@utility pr-gutter {
+  padding-right: var(--gutter);
+}

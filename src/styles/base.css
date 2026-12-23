@@ -6,6 +6,7 @@
     font-family: var(--font-sans);
     color-scheme: dark;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable; /* same left/right space with or without a scrollbar */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

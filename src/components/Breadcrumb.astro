@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro'
+
+export interface BreadcrumbItem {
+  label: string
+  /** Omit on the current page (the last item). */
+  href?: string
+}
+
+interface Props {
+  items: BreadcrumbItem[]
+  /** Accessible name for the <nav>. */
+  label?: string
+  /** Emit schema.org BreadcrumbList JSON-LD (relative hrefs are resolved against the site origin). */
+  schema?: boolean
+  /** Absolute origin used in the JSON-LD URLs; defaults to Astro's `site`, then the request origin. */
+  origin?: string
+  class?: string
+}
+
+const { items, label = 'Breadcrumb', schema = true, origin, class: className = '' } = Astro.props
+const base = (origin ?? Astro.site?.origin ?? Astro.url.origin).replace(/\/+$/, '')
+const abs = (href: string) => new URL(href, `${base}/`).toString()
+const jsonLd = schema && items.length > 0
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.label,
+        // The last item may omit `item`; give it the current URL so Google can still read it.
+        item: item.href ? abs(item.href) : i === items.length - 1 ? Astro.url.href : undefined,
+      })),
+    })
+  : null
+---
+
+{items.length > 0 && (
+  <nav aria-label={label} class={className}>
+    <ol class="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-1 p-0 text-xs text-fg-muted">
+      {items.map((item, i) => {
+        const last = i === items.length - 1
+        return (
+          <li class="flex min-w-0 items-center gap-1.5">
+            {i > 0 && <Icon name="chevron-right" class="size-3 shrink-0 text-fg-muted/60" />}
+            {item.href && !last ? (
+              <a href={item.href} class="truncate hover:text-accent">{item.label}</a>
+            ) : (
+              <span class="truncate text-fg" aria-current="page">{item.label}</span>
+            )}
+          </li>
+        )
+      })}
+    </ol>
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </nav>
+)}
