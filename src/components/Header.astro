@@ -37,3 +37,16 @@ const navAlign = { start: 'justify-start', center: 'justify-center', end: 'justi
   <div class:list={['flex flex-1 items-center', navAlign]}><slot /></div>
   <div class="flex items-center gap-2"><slot name="actions" /></div>
 </header>
+
+<script is:inline>
+  // Measure the scrollbar so the right gutter shrinks by its width (0 for overlay scrollbars).
+  ;(function () {
+    var set = function () {
+      var d = document.documentElement
+      d.style.setProperty('--scrollbar-w', Math.max(0, window.innerWidth - d.clientWidth) + 'px')
+    }
+    set()
+    addEventListener('resize', set)
+    addEventListener('load', set)
+  })()
+</script>

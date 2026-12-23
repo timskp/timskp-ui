@@ -1,10 +1,13 @@
 /* Tailwind utilities backed by timui tokens. Imported by index.css (needs Tailwind v4). */
+/* --scrollbar-w is set by Header (viewport width minus content width); the right side gives that
+   space back so the visible distance to the window edge equals the left one. */
 @utility px-gutter {
-  padding-inline: var(--gutter);
+  padding-left: var(--gutter);
+  padding-right: max(0px, calc(var(--gutter) - var(--scrollbar-w, 0px)));
 }
 @utility pl-gutter {
   padding-left: var(--gutter);
 }
 @utility pr-gutter {
-  padding-right: var(--gutter);
+  padding-right: max(0px, calc(var(--gutter) - var(--scrollbar-w, 0px)));
 }

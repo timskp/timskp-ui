@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.2
+- Right gutter subtracts the scrollbar width (`--scrollbar-w`, set by Header), so the visible distance from the window edge is the same left and right.
+
 ## 0.5.1
 - `--gutter` is now 1.75rem on large screens (was 2.5rem), the original header left distance; right side and body shrink to match it.
 
