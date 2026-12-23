@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1
+- `Select`: `inline`, `ariaLabel` and `inputAttrs` props for toolbars, and a `tk-select-set` event to set the value from script without emitting.
+
 ## 0.7.0
 - New `ArrowIcon` (`direction="right|left|up-right"`): on hover or keyboard focus of the parent link, button or `.group` the arrow leaves the way it points and a copy enters from the opposite side inside a clipped box. Nothing shifts; still under `prefers-reduced-motion`. Use it for every arrow in a button, link or card.
 - `Footer` external links use it.

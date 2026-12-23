@@ -22,12 +22,18 @@ interface Props {
   disabled?: boolean
   /** Compact trigger for toolbars (h-9, text-xs); the menu aligns to the right edge. */
   compact?: boolean
+  /** Accessible name when there is no visible label (toolbars). */
+  ariaLabel?: string
+  /** Shrink to the label width instead of filling the row (toolbars). */
+  inline?: boolean
+  /** Extra attributes for the hidden input, e.g. { 'data-filter-sort': '' }. */
+  inputAttrs?: Record<string, string>
   class?: string
 }
 
 const {
   options, name, id = name ? `f-${name}` : `f-${Math.random().toString(36).slice(2, 8)}`,
-  label, hint, error, value, placeholder, required = false, disabled = false, compact = false, class: className = '',
+  label, hint, error, value, placeholder, required = false, disabled = false, compact = false, inline = false, ariaLabel, inputAttrs = {}, class: className = '',
 } = Astro.props
 const current = options.find((o) => o.value === value) ?? (placeholder ? undefined : options[0])
 const listId = `${id}-list`
@@ -35,8 +41,8 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
 ---
 
 <FieldShell id={id} label={label} hint={hint} error={error} required={required} class={className}>
-  <div class="relative" data-tk-select data-default-value={current?.value ?? ''} data-open="false">
-    <input type="hidden" name={name} value={current?.value ?? ''} disabled={disabled} data-tk-select-input />
+  <div class:list={['relative', inline && 'inline-block']} data-tk-select data-default-value={current?.value ?? ''} data-open="false">
+    <input type="hidden" name={name} value={current?.value ?? ''} disabled={disabled} data-tk-select-input {...inputAttrs} />
     <button
       id={id}
       type="button"
@@ -44,6 +50,7 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
       aria-haspopup="listbox"
       aria-expanded="false"
       aria-controls={listId}
+      aria-label={label ? undefined : ariaLabel}
       aria-required={required ? 'true' : undefined}
       aria-invalid={error ? 'true' : undefined}
       aria-describedby={describedBy}
@@ -64,7 +71,7 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
       id={listId}
       role="listbox"
       tabindex="-1"
-      aria-label={label}
+      aria-label={label ?? ariaLabel}
       data-tk-select-menu
       class:list={[
         'tk-menu absolute z-40 max-h-64 overflow-y-auto border border-border-strong bg-surface py-1 shadow-2xl',
@@ -207,6 +214,15 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
           if (hit) { if (!isOpen(r)) open(r); setActive(r, hit) }
         }
     }
+  })
+
+  // Set the value from script without emitting: el.dispatchEvent(new CustomEvent('tk-select-set', { bubbles: true, detail: 'value' }))
+  document.addEventListener('tk-select-set', (e) => {
+    const r = (e.target as HTMLElement).closest<HTMLElement>('[data-tk-select]')
+    if (!r) return
+    const { options } = parts(r)
+    const opt = options.find((o) => o.dataset.value === (e as CustomEvent<string>).detail) ?? options[0]
+    if (opt) choose(r, opt, false)
   })
 
   // <form reset> restores the initial value.
