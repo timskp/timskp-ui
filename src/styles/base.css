@@ -175,3 +175,7 @@ textarea:-webkit-autofill {
 .tk-dialog[open] { animation: tk-dialog-in 0.18s ease-out; }
 @keyframes tk-dialog-in { from { opacity: 0; transform: translateY(0.5rem); } }
 @media (prefers-reduced-motion: reduce) { .tk-dialog[open] { animation: none; } }
+
+/* Hide the browser's own clear button on search inputs (SearchInput draws its own). */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }

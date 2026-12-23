@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.3
+- Hide the browser clear button on `type=search`.
+
 ## 0.5.2
 - Right gutter subtracts the scrollbar width (`--scrollbar-w`, set by Header), so the visible distance from the window edge is the same left and right.
 
