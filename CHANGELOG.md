@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.4
+- Footer: no empty brand block or grid gap when there are no columns, brand or socials.
+
 ## 0.2.3
 - `.theme-dark` forces the dark tokens inside any element (replaces hand-copied dark values).
 
