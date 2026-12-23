@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1
+- `--gutter` is now 1.75rem on large screens (was 2.5rem), the original header left distance; right side and body shrink to match it.
+
 ## 0.5.0
 - New: `Switch`, `SearchInput` (clear button), `FileInput` (drag and drop), `Slider`, `Alert` (info/success/warning/error), `Progress`, `Disclosure` (styled details), `Tooltip`, `Modal` (native dialog, open with `data-tk-modal-open="id"`).
 - `--color-warning` token (dark and light).

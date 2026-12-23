@@ -79,7 +79,7 @@
 }
 
 @media (min-width: 64rem) {
-  :root { --gutter: 2.5rem; }
+  :root { --gutter: 1.75rem; } /* = the header left distance before the gutter token (lg:pl-7) */
 }
 
 /* Light theme: neutral paper + deep emerald */
