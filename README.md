@@ -7,7 +7,7 @@ Token names mirror the Figma variables (`color/bg` is `--color-bg`). Figma is th
 ## Install
 
 ```json
-"@timskp/timui": "github:timskp/timui#v0.4.0"
+"@timskp/timui": "github:timskp/timui#v0.5.0"
 ```
 
 The repo is public, so no token is needed in Cloudflare builds. Never commit font files or anything licensed here.
@@ -41,7 +41,7 @@ Styles (`@timskp/timui/styles/...`):
 | `tailwind.css` | Tailwind v4 `@theme` block generated from the tokens (`bg-card`, `text-fg-muted`, `text-label`, ...). |
 | `fonts.css` | Optional `@font-face` rules for `/fonts/*.woff2`. |
 
-Components (`@timskp/timui/components/...`): `Button`, `IconButton`, `Badge`, `Card`, `Header`, `NavLink`, `Breadcrumb`, `BrandMark`, `Footer`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Faq`, `CopyBlock`, `ThemeToggle`, `Icon`. Props are plain strings: pass translated labels from the site.
+Components (`@timskp/timui/components/...`): `Button`, `IconButton`, `Badge`, `Card`, `Header`, `NavLink`, `Breadcrumb`, `BrandMark`, `Footer`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `RadioGroup`, `Switch`, `SearchInput`, `FileInput`, `Slider`, `Alert`, `Progress`, `Disclosure`, `Tooltip`, `Modal`, `Faq`, `CopyBlock`, `ThemeToggle`, `Icon`. Props are plain strings: pass translated labels from the site.
 
 **Header** is a base bar, not a fixed design: each site fills the `start`, `logo`, default (nav) and `actions` slots, and picks `fixed`, `bordered` and `nav="start|center|end"`. **Footer** takes `columns`, `socials`, `legal`, `mark` (big metallic logo) and slots (`brand`, `top`, `legal`), so the same footer fits every site.
 

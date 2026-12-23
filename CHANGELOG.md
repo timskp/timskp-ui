@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+- New: `Switch`, `SearchInput` (clear button), `FileInput` (drag and drop), `Slider`, `Alert` (info/success/warning/error), `Progress`, `Disclosure` (styled details), `Tooltip`, `Modal` (native dialog, open with `data-tk-modal-open="id"`).
+- `--color-warning` token (dark and light).
+
 ## 0.4.0
 - Form controls with the timskp look (no browser-default widgets): `Input`, `Textarea`, `Select` (custom listbox with keyboard, screen-reader and touch support, form reset, emits `change` on its hidden input), `Checkbox`, `Radio`, `RadioGroup`, and the shared `FieldShell` (label, hint, error, required).
 - Base: thin themed scrollbars, dark autofill, `.tk-menu` popover animation.

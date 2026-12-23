@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  variant?: 'info' | 'success' | 'warning' | 'error'
+  title?: string
+  /** Adds a close button (label for screen readers). */
+  dismissLabel?: string
+  class?: string
+}
+const { variant = 'info', title, dismissLabel, class: className = '' } = Astro.props
+const styles = {
+  info: 'border-border-strong bg-card text-fg-body [&_.tk-alert-icon]:text-fg-muted',
+  success: 'border-primary/60 bg-primary-soft/30 text-fg-body [&_.tk-alert-icon]:text-accent',
+  warning: 'border-warning/50 bg-warning/10 text-fg-body [&_.tk-alert-icon]:text-warning',
+  error: 'border-destructive/60 bg-destructive/10 text-fg-body [&_.tk-alert-icon]:text-destructive',
+}
+const role = variant === 'error' || variant === 'warning' ? 'alert' : 'status'
+const icon = variant === 'success' ? 'check' : variant === 'info' ? 'globe' : 'x'
+---
+
+<div role={role} data-tk-alert class:list={['flex items-start gap-3 border px-4 py-3 text-sm', styles[variant], className]}>
+  <Icon name={icon} class="tk-alert-icon mt-0.5 size-4 shrink-0" />
+  <div class="min-w-0 flex-1 leading-relaxed">
+    {title && <p class="m-0 font-medium text-fg">{title}</p>}
+    <slot />
+  </div>
+  {dismissLabel && (
+    <button type="button" aria-label={dismissLabel} data-tk-alert-close class="-mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center text-fg-muted hover:text-fg">
+      <Icon name="x" class="size-3.5" />
+    </button>
+  )}
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-tk-alert-close]')
+    btn?.closest('[data-tk-alert]')?.remove()
+  })
+</script>

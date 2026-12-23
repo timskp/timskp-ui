@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  name?: string
+  id?: string
+  label?: string
+  value?: string
+  placeholder?: string
+  clearLabel?: string
+  class?: string
+  [attr: string]: unknown
+}
+const { name = 'q', id = `f-${name}`, label = 'Search', value = '', placeholder = 'Search', clearLabel = 'Clear search', class: className = '', ...rest } = Astro.props
+---
+
+<div class:list={['relative', className]} data-tk-search>
+  <Icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-accent" />
+  <input
+    id={id}
+    type="search"
+    name={name}
+    value={value}
+    placeholder={placeholder}
+    aria-label={label}
+    autocomplete="off"
+    {...rest}
+    class="peer h-10 w-full border border-input bg-bg pr-9 pl-9 font-sans text-sm text-fg placeholder:text-fg-muted/70 hover:border-border-strong focus:border-accent focus:outline-none focus-visible:shadow-glow"
+  />
+  <button
+    type="button"
+    aria-label={clearLabel}
+    data-tk-search-clear
+    class="absolute top-1/2 right-1.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center text-fg-muted hover:text-fg peer-placeholder-shown:hidden"
+  >
+    <Icon name="x" class="size-3.5" />
+  </button>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-tk-search-clear]')
+    if (!btn) return
+    const input = btn.parentElement?.querySelector<HTMLInputElement>('input')
+    if (!input) return
+    input.value = ''
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    input.focus()
+  })
+</script>

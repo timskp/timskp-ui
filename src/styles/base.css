@@ -140,3 +140,38 @@ textarea:-webkit-autofill {
     animation: none !important;
   }
 }
+
+/* Range slider (Slider component): themed track and thumb, no browser look. */
+.tk-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+.tk-range::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  background: linear-gradient(to right, var(--color-accent) var(--tk-fill, 0%), var(--color-secondary) var(--tk-fill, 0%));
+}
+.tk-range::-moz-range-track { height: 0.25rem; background: var(--color-secondary); }
+.tk-range::-moz-range-progress { height: 0.25rem; background: var(--color-accent); }
+.tk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: -0.3125rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 0;
+}
+.tk-range::-moz-range-thumb { width: 0.875rem; height: 0.875rem; background: var(--color-bg); border: 2px solid var(--color-accent); border-radius: 0; }
+.tk-range:focus-visible { outline: none; }
+.tk-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--shadow-glow); }
+.tk-range:focus-visible::-moz-range-thumb { box-shadow: var(--shadow-glow); }
+.tk-range:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Modal (dialog) enter animation. */
+.tk-dialog[open] { animation: tk-dialog-in 0.18s ease-out; }
+@keyframes tk-dialog-in { from { opacity: 0; transform: translateY(0.5rem); } }
+@media (prefers-reduced-motion: reduce) { .tk-dialog[open] { animation: none; } }

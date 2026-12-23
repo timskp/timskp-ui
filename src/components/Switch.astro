@@ -1,0 +1,25 @@
+---
+interface Props {
+  name?: string
+  id?: string
+  checked?: boolean
+  disabled?: boolean
+  label?: string
+  hint?: string
+  class?: string
+  [attr: string]: unknown
+}
+const { name, id = `f-${name ?? 'switch'}-${Math.random().toString(36).slice(2, 6)}`, checked = false, disabled = false, label, hint, class: className = '', ...rest } = Astro.props
+---
+
+<div class:list={['grid gap-1', className]}>
+  <label for={id} class:list={['group flex items-center gap-3 text-sm text-fg-body', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer']}>
+    <input id={id} type="checkbox" role="switch" name={name} checked={checked} disabled={disabled} aria-describedby={hint ? `${id}-hint` : undefined} {...rest} class="peer sr-only" />
+    <span
+      aria-hidden="true"
+      class="relative h-5 w-9 shrink-0 border border-input bg-bg transition-colors group-hover:border-border-strong peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:border-accent peer-focus-visible:shadow-glow after:absolute after:top-0.5 after:left-0.5 after:size-3.5 after:bg-fg-muted after:transition-all after:content-[''] peer-checked:after:translate-x-4 peer-checked:after:bg-primary-fg"
+    ></span>
+    <span class="leading-snug">{label}<slot /></span>
+  </label>
+  {hint && <p id={`${id}-hint`} class="m-0 pl-12 text-2xs text-fg-muted">{hint}</p>}
+</div>

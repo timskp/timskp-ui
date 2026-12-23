@@ -1,0 +1,48 @@
+---
+import FieldShell from './FieldShell.astro'
+
+interface Props {
+  name?: string
+  id?: string
+  label?: string
+  hint?: string
+  error?: string
+  min?: number
+  max?: number
+  step?: number
+  value?: number
+  /** Show the current value next to the label. */
+  showValue?: boolean
+  disabled?: boolean
+  class?: string
+}
+const {
+  name, id = name ? `f-${name}` : `f-${Math.random().toString(36).slice(2, 8)}`,
+  label, hint, error, min = 0, max = 100, step = 1, value = min, showValue = true, disabled = false, class: className = '',
+} = Astro.props
+const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined
+const pct = ((value - min) / (max - min)) * 100
+---
+
+<FieldShell id={id} label={label} hint={hint} error={error} class={className}>
+  <div class="flex items-center gap-3">
+    <input id={id} type="range" name={name} min={min} max={max} step={step} value={value} disabled={disabled} aria-describedby={describedBy} data-tk-range class="tk-range" style={`--tk-fill:${pct}%`} />
+    {showValue && <output for={id} data-tk-range-out class="w-10 shrink-0 text-right font-mono text-xs text-fg">{value}</output>}
+  </div>
+</FieldShell>
+
+<script>
+  const sync = (r: HTMLInputElement) => {
+    const pct = ((Number(r.value) - Number(r.min || 0)) / ((Number(r.max) || 100) - Number(r.min || 0))) * 100
+    r.style.setProperty('--tk-fill', `${pct}%`)
+    const out = r.parentElement?.querySelector('[data-tk-range-out]')
+    if (out) out.textContent = r.value
+  }
+  document.addEventListener('input', (e) => {
+    const r = e.target as HTMLInputElement
+    if (r.matches?.('[data-tk-range]')) sync(r)
+  })
+  document.addEventListener('reset', (e) => {
+    setTimeout(() => (e.target as HTMLElement).querySelectorAll<HTMLInputElement>('[data-tk-range]').forEach(sync))
+  })
+</script>

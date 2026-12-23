@@ -1,0 +1,33 @@
+---
+interface Props {
+  text: string
+  side?: 'top' | 'bottom'
+  class?: string
+}
+const { text, side = 'top', class: className = '' } = Astro.props
+const id = `tip-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<span class:list={['group/tip relative inline-flex', className]} data-tk-tooltip={id}>
+  <slot />
+  <span
+    id={id}
+    role="tooltip"
+    class:list={[
+      'pointer-events-none absolute left-1/2 z-50 w-max max-w-64 -translate-x-1/2 border border-border-strong bg-surface px-2.5 py-1.5 text-label leading-snug text-fg opacity-0 shadow-2xl transition-opacity duration-150',
+      'group-hover/tip:opacity-100 group-focus-within/tip:opacity-100',
+      side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2',
+    ]}
+  >{text}</span>
+</span>
+
+<script>
+  // Link the tooltip to its trigger and let Escape dismiss it.
+  document.querySelectorAll<HTMLElement>('[data-tk-tooltip]').forEach((w) => {
+    const trigger = w.querySelector<HTMLElement>('a, button, input, select, textarea, [tabindex]')
+    if (trigger) trigger.setAttribute('aria-describedby', w.dataset.tkTooltip!)
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') (document.activeElement as HTMLElement | null)?.blur?.()
+  })
+</script>

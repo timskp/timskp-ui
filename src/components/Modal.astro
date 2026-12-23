@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  /** Opened by any element with data-tk-modal-open="{id}". */
+  id: string
+  title: string
+  closeLabel?: string
+  size?: 'sm' | 'md' | 'lg'
+  class?: string
+}
+const { id, title, closeLabel = 'Close', size = 'md', class: className = '' } = Astro.props
+const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-3xl' }
+---
+
+<dialog id={id} aria-labelledby={`${id}-title`} data-tk-modal class:list={['tk-dialog m-auto w-[calc(100%-2rem)] border border-border-strong bg-card p-0 text-fg-body shadow-2xl backdrop:bg-scrim', widths[size], className]}>
+  <div class="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+    <h2 id={`${id}-title`} class="m-0 text-base font-semibold text-fg">{title}</h2>
+    <button type="button" aria-label={closeLabel} data-tk-modal-close class="flex size-8 cursor-pointer items-center justify-center border border-input bg-muted text-fg-muted hover:border-border-strong hover:text-fg">
+      <Icon name="x" class="size-4" />
+    </button>
+  </div>
+  <div class="max-h-[70vh] overflow-y-auto px-5 py-4 text-sm leading-relaxed"><slot /></div>
+  {Astro.slots.has('footer') && <div class="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3"><slot name="footer" /></div>}
+</dialog>
+
+<script>
+  // <dialog> gives us focus trapping, inert background and Escape; we add triggers and backdrop click.
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement
+    const opener = t.closest<HTMLElement>('[data-tk-modal-open]')
+    if (opener) {
+      const d = document.getElementById(opener.dataset.tkModalOpen!) as HTMLDialogElement | null
+      d?.showModal()
+      return
+    }
+    if (t.closest('[data-tk-modal-close]')) return void t.closest<HTMLDialogElement>('dialog')?.close()
+    if (t instanceof HTMLDialogElement && t.hasAttribute('data-tk-modal')) {
+      const r = t.getBoundingClientRect()
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+      if (!inside) t.close()
+    }
+  })
+</script>
