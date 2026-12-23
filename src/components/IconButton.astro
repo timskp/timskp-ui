@@ -1,0 +1,25 @@
+---
+interface Props {
+  label: string
+  href?: string
+  type?: 'button' | 'submit'
+  class?: string
+  [attr: string]: unknown
+}
+const { label, href, type = 'button', class: className = '', ...rest } = Astro.props
+const Tag = href ? 'a' : 'button'
+---
+
+<Tag
+  {...(href ? { href } : { type })}
+  aria-label={label}
+  title={label}
+  {...rest}
+  class:list={[
+    'flex size-9 cursor-pointer items-center justify-center border border-input bg-muted text-fg-muted',
+    'hover:border-border-strong hover:text-fg focus:border-accent focus:outline-none',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

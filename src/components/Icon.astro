@@ -23,7 +23,7 @@ interface Props {
   class?: string
 }
 
-const { name, class: className = 'tk-icon' } = Astro.props
+const { name, class: className = 'size-3.5 shrink-0' } = Astro.props
 const icon = ICONS[name]
 ---
 
@@ -39,7 +39,3 @@ const icon = ICONS[name]
   {'extra' in icon && <Fragment set:html={icon.extra} />}
   {icon.d.map((d) => <path d={d}></path>)}
 </svg>
-
-<style is:global>
-  .tk-icon { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
-</style>

@@ -93,9 +93,19 @@ html.theme-transitioning *::after {
   .tick-card-accent::before, .tick-card-accent::after { border-color: var(--color-tick-accent); }
 }
 
+/* FAQ accordion panel (grid-template-rows animation, toggled by Faq.astro) */
+.tk-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms var(--ease-out), opacity var(--duration-base) ease;
+}
+.tk-faq-panel[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   a, button, [role='option'], [role='button'], summary, input, textarea, select,
+  .tk-faq-panel,
   .frame, .frame::before, .frame::after, .tick-card, .tick-card::before, .tick-card::after,
   html.theme-transitioning, html.theme-transitioning *, html.theme-transitioning *::before, html.theme-transitioning *::after {
     transition: none !important;

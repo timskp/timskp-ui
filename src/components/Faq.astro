@@ -27,20 +27,28 @@ const jsonLd = schema && valid.length
 ---
 
 {valid.length > 0 && (
-  <section class:list={['tk-faq', className]} aria-labelledby={`${idPrefix}-heading`}>
-    <h2 id={`${idPrefix}-heading`} class="tk-faq__title">{title}</h2>
-    <div class="tk-faq__list">
+  <section class:list={['border-t border-border pt-8', className]} aria-labelledby={`${idPrefix}-heading`}>
+    <h2 id={`${idPrefix}-heading`} class="mb-5 font-sans text-xs font-semibold uppercase tracking-widest text-fg-muted">{title}</h2>
+    <div class="divide-y divide-border/70 border-y border-border/70">
       {valid.map((item, idx) => (
-        <div class="tk-faq__item">
-          <button type="button" class="tk-faq__trigger" aria-expanded="false" aria-controls={`${idPrefix}-panel-${idx}`} data-tk-faq-trigger>
+        <div>
+          <button
+            type="button"
+            class="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-faq font-medium leading-snug text-fg hover:text-accent"
+            aria-expanded="false"
+            aria-controls={`${idPrefix}-panel-${idx}`}
+            data-tk-faq-trigger
+          >
             <span>{item.question}</span>
-            <span class="tk-faq__icon">
-              <Icon name="plus" class="tk-faq__plus" />
-              <Icon name="minus" class="tk-faq__minus" />
+            <span class="relative flex size-5 shrink-0 items-center justify-center text-fg-muted group-hover:text-accent">
+              <Icon name="plus" class="absolute size-4 transition duration-200 group-aria-expanded:scale-75 group-aria-expanded:rotate-90 group-aria-expanded:opacity-0" />
+              <Icon name="minus" class="absolute size-4 transition duration-200 group-aria-[expanded=false]:scale-75 group-aria-[expanded=false]:-rotate-90 group-aria-[expanded=false]:opacity-0" />
             </span>
           </button>
-          <div id={`${idPrefix}-panel-${idx}`} class="tk-faq__panel" data-open="false" aria-hidden="true">
-            <div class="tk-faq__inner"><p>{item.answer}</p></div>
+          <div id={`${idPrefix}-panel-${idx}`} class="tk-faq-panel" data-open="false" aria-hidden="true">
+            <div class="overflow-hidden">
+              <p class="max-w-3xl pb-5 text-sm leading-relaxed text-fg-body">{item.answer}</p>
+            </div>
           </div>
         </div>
       ))}
@@ -49,29 +57,11 @@ const jsonLd = schema && valid.length
   </section>
 )}
 
-<style>
-  .tk-faq { border-top: 1px solid var(--color-border); padding-top: 2rem; }
-  .tk-faq__title { margin: 0 0 1.25rem; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-fg-muted); }
-  .tk-faq__list { border-block: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent); }
-  .tk-faq__item + .tk-faq__item { border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent); }
-  .tk-faq__trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; background: none; border: 0; text-align: left; font: inherit; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--color-fg); cursor: pointer; }
-  .tk-faq__trigger:hover { color: var(--color-accent); }
-  .tk-faq__icon { position: relative; display: flex; width: 1.25rem; height: 1.25rem; flex-shrink: 0; align-items: center; justify-content: center; color: var(--color-fg-muted); }
-  .tk-faq__icon :global(svg) { position: absolute; width: 1rem; height: 1rem; transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) ease; }
-  .tk-faq__trigger[aria-expanded='true'] .tk-faq__icon :global(.tk-faq__plus) { opacity: 0; transform: rotate(90deg) scale(0.75); }
-  .tk-faq__trigger[aria-expanded='false'] .tk-faq__icon :global(.tk-faq__minus) { opacity: 0; transform: rotate(-90deg) scale(0.75); }
-  .tk-faq__panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 280ms var(--ease-out), opacity var(--duration-base) ease; }
-  .tk-faq__panel[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
-  .tk-faq__inner { overflow: hidden; }
-  .tk-faq__inner p { max-width: 48rem; margin: 0; padding-bottom: 1.25rem; font-size: var(--text-sm); line-height: 1.6; color: var(--color-fg-body); }
-  @media (prefers-reduced-motion: reduce) { .tk-faq__panel, .tk-faq__icon :global(svg) { transition: none; } }
-</style>
-
 <script>
   document.addEventListener('click', (e) => {
     const trigger = (e.target as HTMLElement).closest('[data-tk-faq-trigger]')
     if (!trigger) return
-    const panel = trigger.parentElement?.querySelector('.tk-faq__panel')
+    const panel = trigger.parentElement?.querySelector('.tk-faq-panel')
     if (!panel) return
     const open = trigger.getAttribute('aria-expanded') !== 'true'
     trigger.setAttribute('aria-expanded', String(open))

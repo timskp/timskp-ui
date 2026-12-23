@@ -1,0 +1,22 @@
+---
+interface Props {
+  href?: string
+  active?: boolean
+  /** Not available yet: greyed out, not clickable. */
+  soon?: boolean
+  class?: string
+}
+const { href, active = false, soon = false, class: className = '' } = Astro.props
+const Tag = soon || !href ? 'span' : 'a'
+---
+
+<Tag
+  {...(Tag === 'a' ? { href, 'aria-current': active ? 'page' : undefined } : { 'aria-disabled': 'true' })}
+  class:list={[
+    'flex h-10 items-center gap-3 px-3 text-small',
+    soon ? 'cursor-default select-none text-fg-muted/45' : active ? 'bg-secondary font-medium text-fg' : 'text-fg-muted hover:bg-muted hover:text-fg',
+    className,
+  ]}
+>
+  <slot />
+</Tag>

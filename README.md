@@ -1,38 +1,51 @@
-# @timskp/ui
+# timui (@timskp/timui)
 
-Shared design system for the timskp ecosystem (timlib, timtools, timsuite): CSS tokens, base styles and Astro components.
+timui is the shared design system for the timskp ecosystem (timlib, timtools, timsuite): CSS tokens, base styles and Astro components.
 
 Token names mirror the Figma variables (`color/bg` is `--color-bg`). Figma is the reference; change it there first, then here.
 
 ## Install
 
 ```json
-"@timskp/ui": "github:timskp/timskp-ui#v0.1.0"
+"@timskp/timui": "github:timskp/timui#v0.2.0"
 ```
 
 The repo is public, so no token is needed in Cloudflare builds. Never commit font files or anything licensed here.
 
 ## Use
 
+timui components are styled with Tailwind v4 utilities that read the token variables, so the site needs Tailwind and must scan the package:
+
+```css
+/* src/styles/global.css */
+@import "tailwindcss";
+@import "@timskp/timui/styles/tailwind.css";    /* token names as Tailwind colors, fonts, text sizes */
+@import "@timskp/timui/styles/index.css";       /* token values + base styles */
+@source "../../node_modules/@timskp/timui/src"; /* lets Tailwind see the classes inside the components */
+```
+
 ```astro
 ---
-import '@timskp/ui/styles/index.css'      // tokens + base
-import Button from '@timskp/ui/components/Button.astro'
+import Button from '@timskp/timui/components/Button.astro'
 ---
 <Button href="/start">Get started</Button>
 ```
 
-Styles (`@timskp/ui/styles/...`):
+Styles (`@timskp/timui/styles/...`):
 
 | File | What |
 | --- | --- |
-| `tokens.css` | Color, font, spacing, type, motion variables. Dark by default, `html[data-theme="light"]` for light. |
-| `base.css` | Element defaults, transitions, view transitions, the `.frame` / `.tick-card` corner-marked panel. |
+| `tokens.css` | Color, font, type-size, motion variables. Dark by default, `html[data-theme="light"]` for light. |
+| `base.css` | Element defaults, transitions, view transitions, the `.frame` / `.tick-card` corner-marked panel, the FAQ panel. |
 | `index.css` | `tokens.css` + `base.css`. |
-| `tailwind.css` | Tailwind v4 `@theme` block generated from the tokens (`bg-card`, `text-fg-muted`, ...). Import after `tailwindcss`. |
+| `tailwind.css` | Tailwind v4 `@theme` block generated from the tokens (`bg-card`, `text-fg-muted`, `text-label`, ...). |
 | `fonts.css` | Optional `@font-face` rules for `/fonts/*.woff2`. |
 
-Components (`@timskp/ui/components/...`): `Button`, `Badge`, `Card`, `Header`, `Footer`, `Faq`, `CopyBlock`, `ThemeToggle`, `Icon`. Components use plain scoped CSS over the variables, so they work with or without Tailwind. Props are plain strings: pass translated labels from the site.
+Components (`@timskp/timui/components/...`): `Button`, `IconButton`, `Badge`, `Card`, `Header`, `NavLink`, `Footer`, `Faq`, `CopyBlock`, `ThemeToggle`, `Icon`. Props are plain strings: pass translated labels from the site.
+
+**Header** is a base bar, not a fixed design: each site fills the `start`, `logo`, default (nav) and `actions` slots, and picks `fixed`, `bordered` and `nav="start|center|end"`. **Footer** takes `columns`, `socials`, `legal` and slots (`brand`, `top`, `legal`), so the same footer fits every site.
+
+**Rules:** colors, fonts and text sizes come from tokens only (no hex, no `text-[11px]`). Add a token first, run `npm run build:tailwind`, then use it.
 
 ### Fonts
 
@@ -59,4 +72,4 @@ Put this in `<head>` before the CSS (change the key if you set `storageKey` on `
 3. `git tag vX.Y.Z && git push --follow-tags`.
 4. In each site: change the tag in `package.json`, `npm install`, deploy. Renovate can open these PRs.
 
-Try a change locally before tagging: `npm link` in this repo, then `npm link @timskp/ui` in the site.
+Try a change locally before tagging: `npm link` in this repo, then `npm link @timskp/timui` in the site.

@@ -1,12 +1,12 @@
 {
-  "name": "@timskp/ui",
-  "version": "0.1.0",
-  "description": "timskp design system: CSS tokens, base styles and Astro components shared by timlib, timtools and timsuite.",
+  "name": "@timskp/timui",
+  "version": "0.2.0",
+  "description": "timui, the timskp design system: CSS tokens, base styles and Astro components shared by timlib, timtools and timsuite.",
   "type": "module",
   "private": true,
   "license": "UNLICENSED",
   "keywords": ["astro-component", "withastro", "design-system", "timskp"],
-  "repository": { "type": "git", "url": "git+ssh://git@github.com/timskp/timskp-ui.git" },
+  "repository": { "type": "git", "url": "git+ssh://git@github.com/timskp/timui.git" },
   "exports": {
     ".": "./src/index.ts",
     "./styles/*": "./src/styles/*",

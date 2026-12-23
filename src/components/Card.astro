@@ -1,6 +1,7 @@
 ---
 interface Props {
   href?: string
+  /** Emerald-tinted card with accent corner marks (sponsored / featured). */
   accent?: boolean
   class?: string
   [attr: string]: unknown
@@ -12,23 +13,14 @@ const Tag = href ? 'a' : 'div'
 <Tag
   {...(href ? { href } : {})}
   {...rest}
-  class:list={['tk-card', 'frame', accent && 'tick-card-accent tk-card--accent', href && 'tk-card--link', className]}
+  class:list={[
+    'frame flex flex-col gap-4 border p-6 text-fg-body no-underline',
+    accent
+      ? 'tick-card-accent border-primary/50 bg-primary-soft/15 hover:border-accent'
+      : 'border-border bg-card hover:border-border-strong',
+    href && 'hover:bg-surface-hover',
+    className,
+  ]}
 >
   <slot />
 </Tag>
-
-<style>
-  .tk-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1.5rem;
-    border: 1px solid var(--color-border);
-    background: var(--color-card);
-    color: var(--color-fg-body);
-    text-decoration: none;
-  }
-  .tk-card--link:hover { background: var(--color-surface-hover); border-color: var(--color-border-strong); }
-  .tk-card--accent { border-color: color-mix(in srgb, var(--color-primary) 50%, transparent); background: color-mix(in srgb, var(--color-primary-soft) 15%, var(--color-card)); }
-  .tk-card--accent.tk-card--link:hover { border-color: var(--color-accent); }
-</style>

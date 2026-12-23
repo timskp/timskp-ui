@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro'
+import IconButton from './IconButton.astro'
 
 interface Props {
   /** localStorage key used to persist the choice. */
@@ -9,40 +10,36 @@ interface Props {
 const { storageKey = 'timskp-theme', label = 'Toggle light/dark theme' } = Astro.props
 ---
 
-<button type="button" class="tk-theme-toggle" data-tk-theme-toggle data-storage-key={storageKey} aria-label={label} title={label}>
-  <Icon name="sun" class="tk-icon tk-theme-toggle__sun" />
-  <Icon name="moon" class="tk-icon tk-theme-toggle__moon" />
-</button>
-
-<style>
-  .tk-theme-toggle { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border: 1px solid var(--color-input); background: var(--color-muted); color: var(--color-fg-muted); cursor: pointer; }
-  .tk-theme-toggle:hover { border-color: var(--color-border-strong); color: var(--color-fg); }
-  .tk-theme-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  .tk-theme-toggle :global(svg) { width: 1rem; height: 1rem; }
-  .tk-theme-toggle :global(.tk-theme-toggle__moon) { display: none; }
-  :global(html[data-theme='light']) .tk-theme-toggle :global(.tk-theme-toggle__sun) { display: none; }
-  :global(html[data-theme='light']) .tk-theme-toggle :global(.tk-theme-toggle__moon) { display: block; }
-</style>
+<IconButton label={label} data-tk-theme-toggle data-storage-key={storageKey}>
+  <Icon name="sun" class="size-4 shrink-0 in-data-[theme=light]:hidden" />
+  <Icon name="moon" class="hidden size-4 shrink-0 in-data-[theme=light]:block" />
+</IconButton>
 
 <script>
   // Set data-theme early in <head> with the snippet from the README to avoid a flash.
   const btn = document.querySelector<HTMLElement>('[data-tk-theme-toggle]')
   const key = btn?.dataset.storageKey || 'timskp-theme'
+  const root = document.documentElement
   const apply = (theme: 'light' | 'dark', animate: boolean) => {
-    const root = document.documentElement
     if (animate) {
       root.classList.add('theme-transitioning')
       setTimeout(() => root.classList.remove('theme-transitioning'), 240)
     }
     root.dataset.theme = theme
     btn?.setAttribute('aria-pressed', String(theme === 'light'))
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#fafafa' : '#0a0a0a')
+    // theme-color follows the --color-bg token instead of a hard-coded value
+    const bg = getComputedStyle(root).getPropertyValue('--color-bg').trim()
+    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
   }
-  const current = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
+  const current = () => (root.dataset.theme === 'light' ? 'light' : 'dark')
   apply(current(), false)
   btn?.addEventListener('click', () => {
     const next = current() === 'light' ? 'dark' : 'light'
     try { localStorage.setItem(key, next) } catch {}
     apply(next, true)
+  })
+  matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', (e) => {
+    try { if (localStorage.getItem(key)) return } catch {}
+    apply(e.matches ? 'light' : 'dark', true)
   })
 </script>
