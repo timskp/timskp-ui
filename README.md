@@ -1,6 +1,6 @@
 # timui (@timskp/timui)
 
-timui is the shared design system for the timskp ecosystem (timlib, timtools, timsuite): CSS tokens, base styles and Astro components.
+timui is the shared design system for the timskp ecosystem (timlib, timtools, timapps): CSS tokens, base styles and Astro components.
 
 Token names mirror the Figma variables (`color/bg` is `--color-bg`). Figma is the reference; change it there first, then here.
 
