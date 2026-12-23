@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+- `--gutter` token and `px-gutter` / `pl-gutter` / `pr-gutter` utilities: header, body and footer share one left/right padding. `Header` and `Footer` use it; `scrollbar-gutter: stable` keeps it identical with or without a scrollbar.
+- `Breadcrumb` component with schema.org BreadcrumbList JSON-LD.
+- `BrandMark` (metallic timskp mark, static image) and `Footer` prop `mark` (shown on a dark band in both themes).
+- Primary `Button`: light sweep, lift and emerald glow on hover/focus (respects reduced motion). New `--shadow-glow` token.
+- `chevron-right` icon.
+
 ## 0.2.4
 - Footer: no empty brand block or grid gap when there are no columns, brand or socials.
 
