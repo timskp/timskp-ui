@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const tokens = readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8')
-const root = tokens.match(/:root \{([\s\S]*?)\n\}/)?.[1] ?? ''
+const root = tokens.match(/:root,\n\.theme-dark \{([\s\S]*?)\n\}/)?.[1] ?? ''
 const lines = root
   .split('\n')
   .map((l) => l.trim())

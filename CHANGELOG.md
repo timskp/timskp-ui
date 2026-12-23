@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3
+- `.theme-dark` forces the dark tokens inside any element (replaces hand-copied dark values).
+
 ## 0.2.2
 - Type token `text-faq` renamed to `text-md`; new `text-4xs`.
 - Footer: brand block aligns left, link labels do not wrap.

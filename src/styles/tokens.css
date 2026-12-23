@@ -2,9 +2,11 @@
  * timskp design tokens (CSS custom properties).
  * Names mirror the Figma variables ("color/bg" -> --color-bg).
  * Dark is the default; light is applied with <html data-theme="light">.
+ * Add class="theme-dark" to any element to force the dark tokens inside it (e.g. over dark artwork).
  * If you edit the :root block, run `npm run build:tailwind` to refresh tailwind.css.
  */
-:root {
+:root,
+.theme-dark {
   /* Surfaces */
   --color-bg: #0a0a0a;
   --color-card: #101010;
