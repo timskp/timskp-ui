@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.4
+- `Button`: no lift or icon movement on hover. The primary button keeps only light (sweep), color, border and glow.
+
 ## 0.5.3
 - Hide the browser clear button on `type=search`.
 
