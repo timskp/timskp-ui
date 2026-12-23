@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- Type token `text-faq` renamed to `text-md`; new `text-4xs`.
+- Footer: brand block aligns left, link labels do not wrap.
+
 ## 0.2.1
 - Footer: `bottomClass` prop.
 

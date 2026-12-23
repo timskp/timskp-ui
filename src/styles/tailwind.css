@@ -38,9 +38,10 @@
   --font-display: 'Nippo', system-ui, sans-serif;
   --font-sans: 'Switzer', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Kode Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-4xs: 0.5rem;
   --text-3xs: 0.5625rem;
   --text-2xs: 0.625rem;
   --text-label: 0.6875rem;
   --text-small: 0.8125rem;
-  --text-faq: 0.9375rem;
+  --text-md: 0.9375rem;
 }
