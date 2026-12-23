@@ -38,7 +38,7 @@ const jsonLd = schema && items.length > 0
 
 {items.length > 0 && (
   <nav aria-label={label} class={className}>
-    <ol class="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-1 p-0 text-xs text-fg-muted">
+    <ol class="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-1 p-0 text-label text-fg-muted">
       {items.map((item, i) => {
         const last = i === items.length - 1
         return (
@@ -47,7 +47,7 @@ const jsonLd = schema && items.length > 0
             {item.href && !last ? (
               <a href={item.href} class="truncate hover:text-accent">{item.label}</a>
             ) : (
-              <span class="truncate text-fg" aria-current="page">{item.label}</span>
+              <span class="truncate text-fg-muted/70" aria-current="page">{item.label}</span>
             )}
           </li>
         )

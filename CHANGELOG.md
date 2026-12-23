@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.5
+- `Breadcrumb`: smaller (`text-label`) and quieter, current page in muted color. Place it inside the page content above the title, not in a bar.
+
 ## 0.5.4
 - `Button`: no lift or icon movement on hover. The primary button keeps only light (sweep), color, border and glow.
 
