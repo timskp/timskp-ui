@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- New `Wordmark`: the full timskp logo (symbol and name) with the same metallic finish as `BrandMark`, rendered once from the original logo with the chromatic-metal shader (no shader at runtime). `Footer` `mark` now shows it edge to edge on the content margins, flush with the page bottom and cut on the horizontal, with no band or box. The light theme inverts the metal.
+
 ## 0.7.1
 - `Select`: `inline`, `ariaLabel` and `inputAttrs` props for toolbars, and a `tk-select-set` event to set the value from script without emitting.
 

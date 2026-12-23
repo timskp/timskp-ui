@@ -1,6 +1,7 @@
 // Prefer deep imports (`@timskp/ui/components/Button.astro`); this barrel is for convenience.
 export { default as Badge } from './components/Badge.astro'
 export { default as BrandMark } from './components/BrandMark.astro'
+export { default as Wordmark } from './components/Wordmark.astro'
 export { default as Breadcrumb } from './components/Breadcrumb.astro'
 export { default as Button } from './components/Button.astro'
 export { default as Card } from './components/Card.astro'

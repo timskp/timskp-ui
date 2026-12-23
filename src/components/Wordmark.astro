@@ -1,0 +1,30 @@
+---
+/**
+ * The full timskp logo (symbol + name) in the same metallic finish as BrandMark, rendered once as an
+ * image (no shader at runtime). Sized to the width of its container and cut on a horizontal line
+ * (`visible` = share of the height that shows, from the top); the pieces are never moved or split apart.
+ * Light theme inverts the metal so it stays readable without a box behind it.
+ */
+import art from '../assets/timskp-wordmark-metal.webp'
+
+interface Props {
+  /** Fraction of the height shown from the top (default one half). */
+  visible?: number
+  class?: string
+  alt?: string
+}
+const { visible = 0.5, class: className = '', alt = 'timskp' } = Astro.props
+---
+
+<div class:list={['w-full overflow-hidden', className]} style={`aspect-ratio:${art.width} / ${Math.round(art.height * visible)}`}>
+  <img
+    src={art.src}
+    width={art.width}
+    height={art.height}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    draggable="false"
+    class="block h-auto w-full select-none in-data-[theme=light]:invert"
+  />
+</div>
