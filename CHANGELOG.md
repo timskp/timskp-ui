@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1
+- Fix: icon paths moved to `social-paths.ts` (0.11.0 failed to build). Includes everything from 0.11.0 below.
+
 ## 0.11.0
 - `SocialIcon` now covers X, Facebook, TikTok, Pinterest, Discord, Twitch, Bluesky, Dribbble, Behance and Medium. Unknown platforms keep rendering as a text button.
 
