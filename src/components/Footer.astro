@@ -1,6 +1,7 @@
 ---
 import BrandMark from './BrandMark.astro'
 import Icon from './Icon.astro'
+import ArrowIcon from './ArrowIcon.astro'
 
 export interface FooterLink {
   label: string
@@ -46,7 +47,7 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
         <div class="flex flex-wrap gap-3 pt-1">
           {socials.map((s) => (
             <a href={s.href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-accent">
-              <span>{s.label}</span><Icon name="arrow-up-right" class="size-3 shrink-0" />
+              <span>{s.label}</span><ArrowIcon direction="up-right" class="size-3 shrink-0" />
             </a>
           ))}
         </div>
@@ -65,7 +66,7 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
                 </span>
               ) : (
                 <a href={l.href} class="inline-flex items-center gap-1 hover:text-accent" {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
-                  <span class="whitespace-nowrap">{l.label}</span>{l.external && <Icon name="arrow-up-right" class="size-3 shrink-0" />}
+                  <span class="whitespace-nowrap">{l.label}</span>{l.external && <ArrowIcon direction="up-right" class="size-3 shrink-0" />}
                 </a>
               )}
             </li>

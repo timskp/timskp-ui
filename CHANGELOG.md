@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+- New `ArrowIcon` (`direction="right|left|up-right"`): on hover or keyboard focus of the parent link, button or `.group` the arrow leaves the way it points and a copy enters from the opposite side inside a clipped box. Nothing shifts; still under `prefers-reduced-motion`. Use it for every arrow in a button, link or card.
+- `Footer` external links use it.
+
 ## 0.6.0
 - `Disclosure` is now a button + animated panel (height and opacity, both ways, `triggerClass` prop) instead of `<details>`.
 - Shared `.tk-collapse` panel and `--duration-slow` token. Alert dismiss collapses out, Modal fades out on close and on Escape, menus keep their fade while staying out of the tab order when closed. All respect `prefers-reduced-motion`.

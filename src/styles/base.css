@@ -141,6 +141,20 @@ textarea:-webkit-autofill {
   transition-delay: 0s;
 }
 
+/* Arrow icon (ArrowIcon): exits in its own direction while a copy enters from the opposite side. */
+.tk-arrow { --ox: 100%; --oy: 0%; position: relative; display: inline-flex; overflow: hidden; }
+.tk-arrow[data-dir='left'] { --ox: -100%; }
+.tk-arrow[data-dir='up-right'] { --oy: -100%; }
+.tk-arrow > svg { transition: transform var(--duration-base) var(--ease-out); }
+.tk-arrow > svg:last-child { position: absolute; inset: 0; transform: translate(calc(var(--ox) * -1), calc(var(--oy) * -1)); }
+:is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:first-child { transform: translate(var(--ox), var(--oy)); }
+:is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:last-child { transform: translate(0, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .tk-arrow > svg { transition: none; }
+  :is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:first-child { transform: none; }
+  :is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:last-child { transform: translate(calc(var(--ox) * -1), calc(var(--oy) * -1)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   a, button, [role='option'], [role='button'], summary, input, textarea, select,

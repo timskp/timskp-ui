@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  direction?: 'right' | 'left' | 'up-right'
+  /** Size and color classes, like Icon (default size-3.5). */
+  class?: string
+}
+const { direction = 'right', class: className = 'size-3.5 shrink-0' } = Astro.props
+const name = direction === 'up-right' ? 'arrow-up-right' : direction === 'left' ? 'arrow-left' : 'arrow-right'
+---
+
+<!-- On hover/focus of the parent link, button or .group the arrow leaves the way it points and an
+     identical one enters from the opposite side, clipped to the icon box: the icon never shifts. -->
+<span class:list={['tk-arrow', className]} data-dir={direction} aria-hidden="true">
+  <Icon name={name} class="size-full" />
+  <Icon name={name} class="size-full" />
+</span>
