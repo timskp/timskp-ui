@@ -7,7 +7,7 @@ Token names mirror the Figma variables (`color/bg` is `--color-bg`). Figma is th
 ## Install
 
 ```json
-"@timskp/timui": "github:timskp/timui#v0.9.0"
+"@timskp/timui": "github:timskp/timui#v0.10.0"
 ```
 
 The repo is public, so no token is needed in Cloudflare builds. Never commit font files or anything licensed here.

@@ -1,5 +1,6 @@
 ---
 import Wordmark from './Wordmark.astro'
+import SocialIcon, { type SocialPlatform } from './SocialIcon.astro'
 import Icon from './Icon.astro'
 import ArrowIcon from './ArrowIcon.astro'
 
@@ -10,6 +11,8 @@ export interface FooterLink {
   external?: boolean
   /** Greyed out, not clickable. */
   soon?: string | boolean
+  /** Social links: instagram, youtube, threads or github shows the official icon. */
+  platform?: string
 }
 export interface FooterColumn {
   title: string
@@ -44,12 +47,23 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
       <slot name="brand" />
       {tagline && <p class="m-0 leading-relaxed">{tagline}</p>}
       {socials.length > 0 && (
-        <div class="flex flex-wrap gap-3 pt-1">
-          {socials.map((s) => (
-            <a href={s.href} target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-accent">
-              <span>{s.label}</span><ArrowIcon direction="up-right" class="size-3 shrink-0" />
-            </a>
-          ))}
+        <div class="flex flex-wrap gap-2 pt-1">
+          {socials.map((s) => {
+            const platform = (s.platform ?? s.label.toLowerCase()) as SocialPlatform
+            const known = ['instagram', 'youtube', 'threads', 'github'].includes(platform)
+            return (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={s.label}
+                title={s.label}
+                class="inline-flex size-9 items-center justify-center border border-border-strong bg-surface text-fg-muted transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:outline-none focus-visible:shadow-glow"
+              >
+                {known ? <SocialIcon platform={platform} class="size-4" /> : <span class="text-label">{s.label}</span>}
+              </a>
+            )
+          })}
         </div>
       )}
     </div>}

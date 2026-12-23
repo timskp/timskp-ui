@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0
+- New `SocialIcon` (official Instagram, YouTube, Threads and GitHub marks, Simple Icons CC0). `Footer` socials now render as icon buttons (`platform` or the label picks the icon, the label is the accessible name).
+
 ## 0.9.0
 - New `CookieConsent` (banner + preferences dialog), replacing the old standalone `consent.js`. Colors, fonts and motion come from the timui tokens, enter and exit animate (rise and fade, dialog over a darkening scrim), buttons sit on the left, "Reject all" is as easy as "Accept all", options use the timui switch look, and the dialog has Esc, focus trap and focus return. Texts in EN, PT and ES (from `<html lang>`). Storage (`timskp-consent`), Google Consent Mode, the `timskp:consent` event and `[data-open-cookie-prefs]` work as before.
 
