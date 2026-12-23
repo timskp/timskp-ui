@@ -1,0 +1,220 @@
+---
+import FieldShell from './FieldShell.astro'
+import Icon from './Icon.astro'
+
+export interface SelectOption {
+  value: string
+  label: string
+  disabled?: boolean
+}
+
+interface Props {
+  options: SelectOption[]
+  name?: string
+  id?: string
+  label?: string
+  hint?: string
+  error?: string
+  /** Selected value. Without it the placeholder (or the first option) shows. */
+  value?: string
+  placeholder?: string
+  required?: boolean
+  disabled?: boolean
+  /** Compact trigger for toolbars (h-9, text-xs); the menu aligns to the right edge. */
+  compact?: boolean
+  class?: string
+}
+
+const {
+  options, name, id = name ? `f-${name}` : `f-${Math.random().toString(36).slice(2, 8)}`,
+  label, hint, error, value, placeholder, required = false, disabled = false, compact = false, class: className = '',
+} = Astro.props
+const current = options.find((o) => o.value === value) ?? (placeholder ? undefined : options[0])
+const listId = `${id}-list`
+const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined
+---
+
+<FieldShell id={id} label={label} hint={hint} error={error} required={required} class={className}>
+  <div class="relative" data-tk-select data-default-value={current?.value ?? ''} data-open="false">
+    <input type="hidden" name={name} value={current?.value ?? ''} disabled={disabled} data-tk-select-input />
+    <button
+      id={id}
+      type="button"
+      role="combobox"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-controls={listId}
+      aria-required={required ? 'true' : undefined}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      disabled={disabled}
+      data-tk-select-trigger
+      class:list={[
+        'flex w-full cursor-pointer items-center justify-between gap-2 border bg-bg text-left font-sans text-fg',
+        'hover:border-border-strong focus:border-accent focus:outline-none focus-visible:shadow-glow',
+        'disabled:cursor-not-allowed disabled:opacity-50',
+        compact ? 'h-9 px-3 text-xs' : 'h-10 px-3 text-sm',
+        error ? 'border-destructive' : 'border-border-strong',
+      ]}
+    >
+      <span data-tk-select-label class:list={['truncate', !current && 'text-fg-muted/70']}>{current?.label ?? placeholder ?? ''}</span>
+      <Icon name="chevron-down" class="size-3.5 shrink-0 text-fg-muted transition-transform duration-150 in-aria-expanded:rotate-180" />
+    </button>
+    <ul
+      id={listId}
+      role="listbox"
+      tabindex="-1"
+      aria-label={label}
+      data-tk-select-menu
+      class:list={[
+        'tk-menu absolute z-40 max-h-64 overflow-y-auto border border-border-strong bg-surface py-1 shadow-2xl',
+        'top-full mt-1 data-[placement=top]:top-auto data-[placement=top]:bottom-full data-[placement=top]:mb-1 data-[placement=top]:mt-0',
+        compact ? 'right-0 min-w-44' : 'inset-x-0',
+      ]}
+    >
+      {options.map((o, i) => {
+        const selected = o.value === current?.value
+        return (
+          <li
+            id={`${listId}-${i}`}
+            role="option"
+            aria-selected={selected ? 'true' : 'false'}
+            aria-disabled={o.disabled ? 'true' : undefined}
+            data-value={o.value}
+            data-label={o.label}
+            class:list={[
+              'flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-xs text-fg-muted',
+              'hover:bg-surface-hover hover:text-fg data-[active=true]:bg-surface-hover data-[active=true]:text-fg',
+              'aria-selected:bg-primary-soft aria-selected:text-accent-mint aria-disabled:cursor-not-allowed aria-disabled:opacity-40',
+            ]}
+          >
+            <span class="truncate">{o.label}</span>
+            <Icon name="check" class:list={['size-3 shrink-0 text-accent', !selected && 'opacity-0']} />
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</FieldShell>
+
+<script>
+  // One delegated controller for every Select on the page (ARIA "select-only combobox").
+  const roots = () => [...document.querySelectorAll<HTMLElement>('[data-tk-select]')]
+  const parts = (r: HTMLElement) => ({
+    trigger: r.querySelector<HTMLButtonElement>('[data-tk-select-trigger]')!,
+    menu: r.querySelector<HTMLElement>('[data-tk-select-menu]')!,
+    input: r.querySelector<HTMLInputElement>('[data-tk-select-input]')!,
+    label: r.querySelector<HTMLElement>('[data-tk-select-label]')!,
+    options: [...r.querySelectorAll<HTMLElement>('[role="option"]')],
+  })
+  const enabled = (r: HTMLElement) => parts(r).options.filter((o) => o.getAttribute('aria-disabled') !== 'true')
+  const isOpen = (r: HTMLElement) => r.dataset.open === 'true'
+
+  function setActive(r: HTMLElement, opt: HTMLElement | undefined) {
+    const { trigger, options } = parts(r)
+    options.forEach((o) => o.removeAttribute('data-active'))
+    if (!opt) return trigger.removeAttribute('aria-activedescendant')
+    opt.setAttribute('data-active', 'true')
+    trigger.setAttribute('aria-activedescendant', opt.id)
+    opt.scrollIntoView({ block: 'nearest' })
+  }
+
+  function open(r: HTMLElement) {
+    if (isOpen(r)) return
+    roots().forEach((o) => o !== r && close(o))
+    const { trigger, menu, options } = parts(r)
+    r.dataset.open = 'true'
+    trigger.setAttribute('aria-expanded', 'true')
+    menu.removeAttribute('data-placement')
+    const rect = menu.getBoundingClientRect()
+    const roomBelow = window.innerHeight - trigger.getBoundingClientRect().bottom
+    const roomAbove = trigger.getBoundingClientRect().top
+    if (rect.height > roomBelow && roomAbove > roomBelow) menu.setAttribute('data-placement', 'top')
+    setActive(r, options.find((o) => o.getAttribute('aria-selected') === 'true') ?? enabled(r)[0])
+  }
+
+  function close(r: HTMLElement) {
+    if (!isOpen(r)) return
+    const { trigger } = parts(r)
+    r.dataset.open = 'false'
+    trigger.setAttribute('aria-expanded', 'false')
+    setActive(r, undefined)
+  }
+
+  function choose(r: HTMLElement, opt: HTMLElement, emit = true) {
+    const { input, label, options } = parts(r)
+    options.forEach((o) => {
+      const on = o === opt
+      o.setAttribute('aria-selected', on ? 'true' : 'false')
+      o.querySelector('svg')?.classList.toggle('opacity-0', !on)
+    })
+    label.textContent = opt.dataset.label ?? ''
+    label.classList.remove('text-fg-muted/70')
+    input.value = opt.dataset.value ?? ''
+    if (emit) {
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+      input.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+  }
+
+  let typed = ''
+  let typedTimer: number | undefined
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement
+    const r = target.closest<HTMLElement>('[data-tk-select]')
+    if (!r) return roots().forEach(close)
+    const opt = target.closest<HTMLElement>('[role="option"]')
+    if (opt && r.contains(opt)) {
+      if (opt.getAttribute('aria-disabled') === 'true') return
+      choose(r, opt)
+      close(r)
+      parts(r).trigger.focus()
+    } else if (target.closest('[data-tk-select-trigger]')) {
+      isOpen(r) ? close(r) : open(r)
+    }
+  })
+
+  document.addEventListener('keydown', (e) => {
+    const r = (e.target as HTMLElement).closest<HTMLElement>('[data-tk-select]')
+    if (!r || !(e.target as HTMLElement).closest('[data-tk-select-trigger]')) return
+    const list = enabled(r)
+    const active = parts(r).options.find((o) => o.hasAttribute('data-active'))
+    const idx = active ? list.indexOf(active) : -1
+    const move = (i: number) => { if (!isOpen(r)) open(r); setActive(r, list[Math.max(0, Math.min(list.length - 1, i))]) }
+    switch (e.key) {
+      case 'ArrowDown': e.preventDefault(); isOpen(r) ? move(idx + 1) : open(r); break
+      case 'ArrowUp': e.preventDefault(); isOpen(r) ? move(idx - 1) : open(r); break
+      case 'Home': if (isOpen(r)) { e.preventDefault(); move(0) } break
+      case 'End': if (isOpen(r)) { e.preventDefault(); move(list.length - 1) } break
+      case 'Enter':
+      case ' ':
+        if (isOpen(r)) {
+          if (e.key === ' ' && typed) break
+          e.preventDefault()
+          if (active) choose(r, active)
+          close(r)
+        } else { e.preventDefault(); open(r) }
+        break
+      case 'Escape': if (isOpen(r)) { e.preventDefault(); close(r) } break
+      case 'Tab': if (isOpen(r)) { if (active) choose(r, active); close(r) } break
+      default:
+        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          typed += e.key.toLowerCase()
+          window.clearTimeout(typedTimer)
+          typedTimer = window.setTimeout(() => { typed = '' }, 600)
+          const hit = list.find((o) => (o.dataset.label ?? '').toLowerCase().startsWith(typed))
+          if (hit) { if (!isOpen(r)) open(r); setActive(r, hit) }
+        }
+    }
+  })
+
+  // <form reset> restores the initial value.
+  document.addEventListener('reset', (e) => {
+    const form = e.target as HTMLElement
+    form.querySelectorAll<HTMLElement>('[data-tk-select]').forEach((r) => {
+      const opt = parts(r).options.find((o) => o.dataset.value === r.dataset.defaultValue)
+      if (opt) choose(r, opt, false)
+    })
+  })
+</script>

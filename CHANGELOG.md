@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- Form controls with the timskp look (no browser-default widgets): `Input`, `Textarea`, `Select` (custom listbox with keyboard, screen-reader and touch support, form reset, emits `change` on its hidden input), `Checkbox`, `Radio`, `RadioGroup`, and the shared `FieldShell` (label, hint, error, required).
+- Base: thin themed scrollbars, dark autofill, `.tk-menu` popover animation.
+
 ## 0.3.1
 - `Button`: `caps` prop; sizes are now sm (h-8), md (h-10, text-xs), lg (h-11); icons inside nudge right on hover.
 

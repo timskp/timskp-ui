@@ -1,0 +1,29 @@
+---
+/**
+ * Label + control slot + hint / error. Used by Input, Textarea, Select and friends so every
+ * field looks and announces the same way. The control must use `id` and
+ * `aria-describedby="{id}-hint {id}-error"` (the controls here do it for you).
+ */
+interface Props {
+  id: string
+  label?: string
+  hint?: string
+  error?: string
+  required?: boolean
+  class?: string
+}
+const { id, label, hint, error, required = false, class: className = '' } = Astro.props
+---
+
+<div class:list={['grid gap-1.5', className]}>
+  {label && (
+    <label for={id} class="text-label font-medium uppercase tracking-wider text-fg-muted">
+      {label}
+      {required && <span class="text-accent" aria-hidden="true"> *</span>}
+      {required && <span class="sr-only"> (required)</span>}
+    </label>
+  )}
+  <slot />
+  {hint && !error && <p id={`${id}-hint`} class="m-0 text-2xs leading-snug text-fg-muted">{hint}</p>}
+  {error && <p id={`${id}-error`} role="alert" class="m-0 text-2xs leading-snug text-destructive">{error}</p>}
+</div>

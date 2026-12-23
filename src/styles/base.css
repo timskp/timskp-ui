@@ -1,5 +1,10 @@
 /* timskp base styles: reset-level defaults on top of the tokens. */
 @layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
   html {
     background-color: var(--color-bg);
     color: var(--color-fg);
@@ -94,6 +99,28 @@ html.theme-transitioning *::after {
   .tick-card-accent::before, .tick-card-accent::after { border-color: var(--color-tick-accent); }
 }
 
+/* Popover menus (Select, dropdowns): fade + slide, toggled by the parent's data-open */
+.tk-menu {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease-out, transform 180ms var(--ease-out);
+}
+[data-open='true'] > .tk-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.tk-menu[data-placement='top'] { transform: translateY(6px); }
+[data-open='true'] > .tk-menu[data-placement='top'] { transform: translateY(0); }
+
+/* Autofill keeps the field dark instead of the browser's yellow/blue */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-fg);
+  caret-color: var(--color-fg);
+  box-shadow: 0 0 0 100px var(--color-bg) inset;
+  transition: background-color 9999s ease-out;
+}
+
 /* FAQ accordion panel (grid-template-rows animation, toggled by Faq.astro) */
 .tk-faq-panel {
   display: grid;
@@ -106,7 +133,7 @@ html.theme-transitioning *::after {
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   a, button, [role='option'], [role='button'], summary, input, textarea, select,
-  .tk-faq-panel,
+  .tk-faq-panel, .tk-menu,
   .frame, .frame::before, .frame::after, .tick-card, .tick-card::before, .tick-card::after,
   html.theme-transitioning, html.theme-transitioning *, html.theme-transitioning *::before, html.theme-transitioning *::after {
     transition: none !important;

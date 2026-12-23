@@ -1,0 +1,37 @@
+---
+import Radio from './Radio.astro'
+
+interface Option {
+  value: string
+  label: string
+  hint?: string
+  disabled?: boolean
+}
+
+interface Props {
+  name: string
+  legend: string
+  options: Option[]
+  value?: string
+  required?: boolean
+  error?: string
+  /** Lay the options out in a row on wide screens. */
+  inline?: boolean
+  class?: string
+}
+
+const { name, legend, options, value, required = false, error, inline = false, class: className = '' } = Astro.props
+const errId = `f-${name}-error`
+---
+
+<fieldset class:list={['m-0 grid min-w-0 gap-2.5 border-0 p-0', className]} aria-describedby={error ? errId : undefined} aria-invalid={error ? 'true' : undefined}>
+  <legend class="mb-1 p-0 text-label font-medium uppercase tracking-wider text-fg-muted">
+    {legend}{required && <span class="text-accent" aria-hidden="true"> *</span>}{required && <span class="sr-only"> (required)</span>}
+  </legend>
+  <div class:list={['grid gap-2.5', inline && 'sm:flex sm:flex-wrap sm:gap-x-6']}>
+    {options.map((o) => (
+      <Radio name={name} value={o.value} label={o.label} hint={o.hint} disabled={o.disabled} checked={o.value === value} required={required} />
+    ))}
+  </div>
+  {error && <p id={errId} role="alert" class="m-0 text-2xs text-destructive">{error}</p>}
+</fieldset>

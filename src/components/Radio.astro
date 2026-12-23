@@ -1,0 +1,47 @@
+---
+interface Props {
+  name: string
+  value: string
+  id?: string
+  checked?: boolean
+  disabled?: boolean
+  required?: boolean
+  label?: string
+  hint?: string
+  class?: string
+  [attr: string]: unknown
+}
+
+const {
+  name, value, id = `f-${name}-${value}`.replace(/[^a-zA-Z0-9_-]/g, '-'),
+  checked = false, disabled = false, required = false, label, hint, class: className = '', ...rest
+} = Astro.props
+---
+
+<div class:list={['grid gap-1', className]}>
+  <label for={id} class:list={['group flex items-start gap-2.5 text-sm text-fg-body', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer']}>
+    <input
+      id={id}
+      type="radio"
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      required={required}
+      aria-describedby={hint ? `${id}-hint` : undefined}
+      {...rest}
+      class="peer sr-only"
+    />
+    <span
+      aria-hidden="true"
+      class:list={[
+        'mt-px flex size-4.5 shrink-0 items-center justify-center border border-input bg-bg transition-colors',
+        'group-hover:border-border-strong peer-checked:border-primary',
+        'peer-focus-visible:border-accent peer-focus-visible:shadow-glow',
+        'after:size-2 after:scale-0 after:bg-accent after:transition-transform peer-checked:after:scale-100 after:content-[""]',
+      ]}
+    ></span>
+    <span class="leading-snug">{label}<slot /></span>
+  </label>
+  {hint && <p id={`${id}-hint`} class="m-0 pl-7 text-2xs text-fg-muted">{hint}</p>}
+</div>

@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro'
+
+interface Props {
+  name?: string
+  id?: string
+  value?: string
+  checked?: boolean
+  disabled?: boolean
+  required?: boolean
+  /** Short label; for rich content use the default slot. */
+  label?: string
+  hint?: string
+  error?: string
+  class?: string
+  [attr: string]: unknown
+}
+
+const {
+  name, id = `f-${name ?? Math.random().toString(36).slice(2, 8)}-${Math.random().toString(36).slice(2, 5)}`,
+  value = 'on', checked = false, disabled = false, required = false, label, hint, error, class: className = '', ...rest
+} = Astro.props
+const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined
+---
+
+<div class:list={['grid gap-1', className]}>
+  <label for={id} class:list={['group flex items-start gap-2.5 text-sm text-fg-body', disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer']}>
+    <input
+      id={id}
+      type="checkbox"
+      name={name}
+      value={value}
+      checked={checked}
+      disabled={disabled}
+      required={required}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      {...rest}
+      class="peer sr-only"
+    />
+    <span
+      aria-hidden="true"
+      class:list={[
+        'mt-px flex size-4.5 shrink-0 items-center justify-center border bg-bg text-primary-fg transition-colors',
+        'group-hover:border-border-strong peer-checked:border-primary peer-checked:bg-primary',
+        'peer-focus-visible:border-accent peer-focus-visible:shadow-glow',
+        '[&>svg]:scale-50 [&>svg]:opacity-0 peer-checked:[&>svg]:scale-100 peer-checked:[&>svg]:opacity-100 [&>svg]:transition',
+        error ? 'border-destructive' : 'border-input',
+      ]}
+    >
+      <Icon name="check" class="size-3 shrink-0" />
+    </span>
+    <span class="leading-snug">{label}<slot />{required && <span class="sr-only"> (required)</span>}</span>
+  </label>
+  {hint && !error && <p id={`${id}-hint`} class="m-0 pl-7 text-2xs text-fg-muted">{hint}</p>}
+  {error && <p id={`${id}-error`} role="alert" class="m-0 pl-7 text-2xs text-destructive">{error}</p>}
+</div>
