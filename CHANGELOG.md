@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Footer: `bottomClass` prop.
+
 ## 0.2.0
 - Renamed to timui (`@timskp/timui`, repo `timskp/timui`).
 - Components rewritten with Tailwind v4 utilities over the tokens; no more hard-coded sizes or colors.

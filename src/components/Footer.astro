@@ -22,9 +22,11 @@ interface Props {
   /** Bottom-row links (privacy, terms, ...). */
   legal?: FooterLink[]
   class?: string
+  /** Extra classes for the bottom row (e.g. room for a floating widget). */
+  bottomClass?: string
 }
 
-const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '' } = Astro.props
+const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '', bottomClass = '' } = Astro.props
 ---
 <footer class:list={['border-t border-border bg-bg px-6 py-12 text-small text-fg-muted lg:px-10', className]}>
   <slot name="top" />
@@ -64,7 +66,7 @@ const { columns = [], socials = [], tagline, copyright, legal = [], class: class
       </div>
     ))}
   </div>
-  <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4 text-label">
+  <div class:list={['mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4 text-label', bottomClass]}>
     <span>{copyright}</span>
     <div class="flex flex-wrap items-center gap-4">
       {legal.map((l) => <a href={l.href} class="hover:text-accent">{l.label}</a>)}
