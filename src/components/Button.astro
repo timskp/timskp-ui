@@ -2,6 +2,8 @@
 interface Props {
   variant?: 'primary' | 'secondary' | 'ghost'
   size?: 'sm' | 'md' | 'lg'
+  /** Uppercase label with wide tracking (call-to-action style). */
+  caps?: boolean
   href?: string
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
@@ -9,7 +11,7 @@ interface Props {
   [attr: string]: unknown
 }
 
-const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, class: className = '', ...rest } = Astro.props
+const { variant = 'primary', size = 'md', caps = false, href, type = 'button', disabled = false, class: className = '', ...rest } = Astro.props
 const Tag = href ? 'a' : 'button'
 const attrs = href ? { href, 'aria-disabled': disabled || undefined } : { type, disabled }
 
@@ -24,8 +26,8 @@ const variants = {
 }
 const sizes = {
   sm: 'h-8 px-3 text-xs',
-  md: 'h-9 px-4 text-sm',
-  lg: 'h-11 px-6 text-base',
+  md: 'h-10 px-5 text-xs',
+  lg: 'h-11 px-6 text-sm',
 }
 ---
 
@@ -38,6 +40,8 @@ const sizes = {
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-45',
     variants[variant],
     sizes[size],
+    caps && 'uppercase tracking-wider',
+    '[&_svg]:transition-transform hover:[&_svg]:translate-x-0.5',
     className,
   ]}
 >

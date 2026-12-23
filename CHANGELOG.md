@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- `Button`: `caps` prop; sizes are now sm (h-8), md (h-10, text-xs), lg (h-11); icons inside nudge right on hover.
+
 ## 0.3.0
 - `--gutter` token and `px-gutter` / `pl-gutter` / `pr-gutter` utilities: header, body and footer share one left/right padding. `Header` and `Footer` use it; `scrollbar-gutter: stable` keeps it identical with or without a scrollbar.
 - `Breadcrumb` component with schema.org BreadcrumbList JSON-LD.
