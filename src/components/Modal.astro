@@ -25,20 +25,30 @@ const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-3xl' }
 </dialog>
 
 <script>
-  // <dialog> gives us focus trapping, inert background and Escape; we add triggers and backdrop click.
+  // <dialog> gives us focus trapping, inert background and Escape; we add triggers, backdrop click and a close animation.
+  const closeModal = (d: HTMLDialogElement) => {
+    if (!d.open || d.hasAttribute('data-closing')) return
+    d.setAttribute('data-closing', '')
+    const done = () => { d.removeAttribute('data-closing'); d.close() }
+    d.addEventListener('animationend', done, { once: true })
+    setTimeout(() => d.hasAttribute('data-closing') && done(), 400) // reduced motion: no animation fires
+  }
+  document.addEventListener('cancel', (e) => {
+    const d = e.target as HTMLElement
+    if (d instanceof HTMLDialogElement && d.hasAttribute('data-tk-modal')) { e.preventDefault(); closeModal(d) }
+  }, true)
   document.addEventListener('click', (e) => {
     const t = e.target as HTMLElement
     const opener = t.closest<HTMLElement>('[data-tk-modal-open]')
     if (opener) {
-      const d = document.getElementById(opener.dataset.tkModalOpen!) as HTMLDialogElement | null
-      d?.showModal()
+      ;(document.getElementById(opener.dataset.tkModalOpen!) as HTMLDialogElement | null)?.showModal()
       return
     }
-    if (t.closest('[data-tk-modal-close]')) return void t.closest<HTMLDialogElement>('dialog')?.close()
+    if (t.closest('[data-tk-modal-close]')) { const d = t.closest('dialog'); if (d) closeModal(d); return }
     if (t instanceof HTMLDialogElement && t.hasAttribute('data-tk-modal')) {
       const r = t.getBoundingClientRect()
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
-      if (!inside) t.close()
+      if (!inside) closeModal(t)
     }
   })
 </script>

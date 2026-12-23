@@ -19,7 +19,7 @@ const role = variant === 'error' || variant === 'warning' ? 'alert' : 'status'
 const icon = variant === 'success' ? 'check' : variant === 'info' ? 'globe' : 'x'
 ---
 
-<div role={role} data-tk-alert class:list={['flex items-start gap-3 border px-4 py-3 text-sm', styles[variant], className]}>
+<div class="tk-collapse" data-open="true" data-tk-alert-wrap><div class="overflow-hidden"><div role={role} data-tk-alert class:list={['flex items-start gap-3 border px-4 py-3 text-sm', styles[variant], className]}>
   <Icon name={icon} class="tk-alert-icon mt-0.5 size-4 shrink-0" />
   <div class="min-w-0 flex-1 leading-relaxed">
     {title && <p class="m-0 font-medium text-fg">{title}</p>}
@@ -30,11 +30,16 @@ const icon = variant === 'success' ? 'check' : variant === 'info' ? 'globe' : 'x
       <Icon name="x" class="size-3.5" />
     </button>
   )}
-</div>
+</div></div></div>
 
 <script>
   document.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest('[data-tk-alert-close]')
-    btn?.closest('[data-tk-alert]')?.remove()
+    const wrap = btn?.closest<HTMLElement>('[data-tk-alert-wrap]')
+    if (!wrap) return
+    wrap.setAttribute('data-open', 'false')
+    const done = () => wrap.remove()
+    wrap.addEventListener('transitionend', done, { once: true })
+    setTimeout(done, 400) // reduced motion: no transition fires
   })
 </script>

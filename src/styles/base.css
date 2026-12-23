@@ -104,9 +104,10 @@ html.theme-transitioning *::after {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-6px);
-  transition: opacity 160ms ease-out, transform 180ms var(--ease-out);
+  transition: opacity var(--duration-fast) ease-out, transform var(--duration-fast) var(--ease-out), visibility 0s linear var(--duration-fast);
+  visibility: hidden;
 }
-[data-open='true'] > .tk-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+[data-open='true'] > .tk-menu { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; transition-delay: 0s; }
 .tk-menu[data-placement='top'] { transform: translateY(6px); }
 [data-open='true'] > .tk-menu[data-placement='top'] { transform: translateY(0); }
 
@@ -121,19 +122,29 @@ textarea:-webkit-autofill {
   transition: background-color 9999s ease-out;
 }
 
-/* FAQ accordion panel (grid-template-rows animation, toggled by Faq.astro) */
-.tk-faq-panel {
+/* Collapsible panel (Faq, Disclosure, dismissed Alert): grid-template-rows + opacity, both directions.
+   Closed content is visibility:hidden (after the close transition) so it never takes focus. */
+.tk-collapse, .tk-faq-panel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 280ms var(--ease-out), opacity var(--duration-base) ease;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) ease,
+    visibility 0s linear var(--duration-slow);
 }
-.tk-faq-panel[data-open='true'] { grid-template-rows: 1fr; opacity: 1; }
+.tk-collapse[data-open='true'], .tk-faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   a, button, [role='option'], [role='button'], summary, input, textarea, select,
-  .tk-faq-panel, .tk-menu,
+  .tk-faq-panel, .tk-collapse, .tk-menu,
   .frame, .frame::before, .frame::after, .tick-card, .tick-card::before, .tick-card::after,
   html.theme-transitioning, html.theme-transitioning *, html.theme-transitioning *::before, html.theme-transitioning *::after {
     transition: none !important;
@@ -172,9 +183,13 @@ textarea:-webkit-autofill {
 .tk-range:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* Modal (dialog) enter animation. */
-.tk-dialog[open] { animation: tk-dialog-in 0.18s ease-out; }
+.tk-dialog[open] { animation: tk-dialog-in var(--duration-base) var(--ease-out); }
+.tk-dialog[data-closing] { animation: tk-dialog-out var(--duration-fast) ease-in forwards; }
+.tk-dialog[data-closing]::backdrop { opacity: 0; transition: opacity var(--duration-fast) ease; }
+.tk-dialog::backdrop { transition: opacity var(--duration-base) ease; }
+@keyframes tk-dialog-out { to { opacity: 0; transform: translateY(0.5rem); } }
 @keyframes tk-dialog-in { from { opacity: 0; transform: translateY(0.5rem); } }
-@media (prefers-reduced-motion: reduce) { .tk-dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-dialog[open], .tk-dialog[data-closing] { animation: none; } }
 
 /* Hide the browser's own clear button on search inputs (SearchInput draws its own). */
 input[type='search']::-webkit-search-cancel-button,

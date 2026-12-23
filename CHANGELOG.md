@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+- `Disclosure` is now a button + animated panel (height and opacity, both ways, `triggerClass` prop) instead of `<details>`.
+- Shared `.tk-collapse` panel and `--duration-slow` token. Alert dismiss collapses out, Modal fades out on close and on Escape, menus keep their fade while staying out of the tab order when closed. All respect `prefers-reduced-motion`.
+
 ## 0.5.5
 - `Breadcrumb`: smaller (`text-label`) and quieter, current page in muted color. Place it inside the page content above the title, not in a bar.
 

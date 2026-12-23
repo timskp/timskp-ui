@@ -4,15 +4,44 @@ import Icon from './Icon.astro'
 interface Props {
   summary: string
   open?: boolean
+  /** Extra classes for the trigger row (e.g. a different type style). */
+  triggerClass?: string
   class?: string
 }
-const { summary, open = false, class: className = '' } = Astro.props
+const { summary, open = false, triggerClass = '', class: className = '' } = Astro.props
+const id = `dsc-${Math.random().toString(36).slice(2, 8)}`
 ---
 
-<details open={open} class:list={['group border border-border bg-card', className]}>
-  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-sm font-medium text-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+<div data-tk-disclosure class:list={['border border-border bg-card', className]}>
+  <button
+    type="button"
+    aria-expanded={open ? 'true' : 'false'}
+    aria-controls={id}
+    data-tk-disclosure-trigger
+    class:list={[
+      'group flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left text-sm font-medium text-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+      triggerClass,
+    ]}
+  >
     <span>{summary}</span>
-    <Icon name="chevron-down" class="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-180" />
-  </summary>
-  <div class="border-t border-border px-4 py-3 text-sm leading-relaxed text-fg-body"><slot /></div>
-</details>
+    <Icon name="chevron-down" class="size-4 shrink-0 text-fg-muted transition-transform duration-(--duration-slow) ease-(--ease-out) group-aria-expanded:rotate-180" />
+  </button>
+  <div id={id} class="tk-collapse" data-open={open ? 'true' : 'false'} aria-hidden={open ? 'false' : 'true'}>
+    <div class="overflow-hidden">
+      <div class="border-t border-border px-4 py-3 text-sm leading-relaxed text-fg-body"><slot /></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest('[data-tk-disclosure-trigger]')
+    if (!trigger) return
+    const panel = document.getElementById(trigger.getAttribute('aria-controls') ?? '')
+    if (!panel) return
+    const open = trigger.getAttribute('aria-expanded') !== 'true'
+    trigger.setAttribute('aria-expanded', String(open))
+    panel.setAttribute('data-open', String(open))
+    panel.setAttribute('aria-hidden', String(!open))
+  })
+</script>
