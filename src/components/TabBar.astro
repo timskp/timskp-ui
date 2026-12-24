@@ -1,0 +1,46 @@
+---
+/**
+ * App-style bottom navigation for phones and tablets (hidden from `lg`). An item with `href` is a
+ * link, one without is a button: pass what it opens in `attrs` (e.g. data-tk-modal-open). Each
+ * item's icon goes in a slot named after its id. While the bar is on the page, `--tab-bar-space`
+ * holds the height it takes, so floating things (cookie banner, widgets) can sit above it.
+ */
+export interface TabBarItem {
+  id: string
+  label: string
+  href?: string
+  active?: boolean
+  attrs?: Record<string, string>
+}
+interface Props {
+  items: TabBarItem[]
+  label: string
+  class?: string
+}
+const { items, label, class: className = '' } = Astro.props
+---
+
+<nav data-tk-tab-bar aria-label={label} class:list={['tk-tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden', className]}>
+  <ul class="m-0 flex h-(--tab-bar-height) list-none items-stretch p-0">
+    {items.map((item) => {
+      const Tag = item.href ? 'a' : 'button'
+      return (
+        <li class="flex min-w-0 flex-1">
+          <Tag
+            {...(item.href ? { href: item.href } : { type: 'button' })}
+            {...item.attrs}
+            aria-current={item.active ? 'page' : undefined}
+            class:list={[
+              'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 border-0 bg-transparent px-1 transition-[color,background-color,transform] active:scale-95 active:bg-muted',
+              'before:absolute before:inset-x-4 before:-top-px before:h-0.5 before:bg-accent before:transition-transform',
+              item.active ? 'text-accent before:scale-x-100' : 'text-fg-muted before:scale-x-0',
+            ]}
+          >
+            <span class="flex size-5 items-center justify-center"><slot name={item.id} /></span>
+            <span class="max-w-full truncate text-2xs leading-none">{item.label}</span>
+          </Tag>
+        </li>
+      )
+    })}
+  </ul>
+</nav>

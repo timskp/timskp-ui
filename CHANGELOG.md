@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+- `TabBar`: bottom navigation for phones; `--tab-bar-height` / `--tab-bar-space`, and the cookie banner sits above it.
+- `Modal` `sheet`: opens from the bottom.
+- `Footer` `compact`: no link columns below `lg`.
+- `Icon`: navigation icons.
+
 ## 0.11.2
 - `CookieConsent`: a site can replace any banner or dialog text through `window.timskpConsentCopy` (per language). Empty values keep the default.
 

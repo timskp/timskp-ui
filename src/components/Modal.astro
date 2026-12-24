@@ -8,12 +8,14 @@ interface Props {
   closeLabel?: string
   size?: 'sm' | 'md' | 'lg'
   class?: string
+  /** Full width, sliding up from the bottom (phones). */
+  sheet?: boolean
 }
-const { id, title, closeLabel = 'Close', size = 'md', class: className = '' } = Astro.props
+const { id, title, closeLabel = 'Close', size = 'md', class: className = '', sheet = false } = Astro.props
 const widths = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-3xl' }
 ---
 
-<dialog id={id} aria-labelledby={`${id}-title`} data-tk-modal class:list={['tk-dialog m-auto w-[calc(100%-2rem)] border border-border-strong bg-card p-0 text-fg-body shadow-2xl backdrop:bg-scrim', widths[size], className]}>
+<dialog id={id} aria-labelledby={`${id}-title`} data-tk-modal data-sheet={sheet ? '' : undefined} class:list={['tk-dialog border border-border-strong bg-card p-0 text-fg-body shadow-2xl backdrop:bg-scrim', sheet ? 'mx-auto mt-auto mb-0 w-full max-w-none border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)]' : ['m-auto w-[calc(100%-2rem)]', widths[size]], className]}>
   <div class="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
     <h2 id={`${id}-title`} class="m-0 text-base font-semibold text-fg">{title}</h2>
     <button type="button" aria-label={closeLabel} data-tk-modal-close class="flex size-8 cursor-pointer items-center justify-center border border-input bg-muted text-fg-muted hover:border-border-strong hover:text-fg">

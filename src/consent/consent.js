@@ -197,7 +197,7 @@ if (!window.__timskpConsentLoaded) {
     .banner {
       position: fixed;
       left: 16px;
-      bottom: 16px;
+      bottom: calc(16px + var(--tab-bar-space, 0px));
       z-index: 2147483000;
       width: min(440px, calc(100vw - 32px));
       background: var(--card);
@@ -310,7 +310,7 @@ if (!window.__timskpConsentLoaded) {
     .foot { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface); }
 
     @media (max-width: 520px) {
-      .banner { left: 12px; right: 12px; bottom: 12px; width: auto; }
+      .banner { left: 12px; right: 12px; bottom: calc(12px + var(--tab-bar-space, 0px)); width: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }

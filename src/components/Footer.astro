@@ -32,9 +32,11 @@ interface Props {
   bottomClass?: string
   /** Show the big metallic timskp mark at the very end. */
   mark?: boolean
+  /** Leave the link columns out below `lg` (when a phone menu already lists them). */
+  compact?: boolean
 }
 
-const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '', bottomClass = '', mark = false } = Astro.props
+const { columns = [], socials = [], tagline, copyright, legal = [], class: className = '', bottomClass = '', mark = false, compact = false } = Astro.props
 const hasBrand = Astro.slots.has('brand') || Boolean(tagline) || socials.length > 0
 const hasGrid = hasBrand || columns.length > 0
 const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.length}, 1fr)` : ''].filter(Boolean).join(' ')
@@ -69,7 +71,7 @@ const gridCols = [hasBrand ? '1.4fr' : '', columns.length ? `repeat(${columns.le
       )}
     </div>}
     {columns.map((col) => (
-      <div>
+      <div class:list={[compact && 'max-lg:hidden']}>
         <p class="mb-2.5 text-label uppercase tracking-wider text-fg">{col.title}</p>
         <ul class="m-0 grid list-none gap-1.5 p-0">
           {col.links.map((l) => (

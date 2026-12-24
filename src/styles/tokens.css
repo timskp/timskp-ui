@@ -71,6 +71,7 @@
   --radius: 0; /* the brand is square-cornered */
   --gutter: 1.5rem; /* left/right page padding: header, body and footer all use it */
   --header-height: 3.5rem;
+  --tab-bar-height: 4rem; /* phone bottom navigation (TabBar) */
   --sidebar-width: 15rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

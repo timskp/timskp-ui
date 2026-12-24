@@ -208,3 +208,15 @@ textarea:-webkit-autofill {
 /* Hide the browser's own clear button on search inputs (SearchInput draws its own). */
 input[type='search']::-webkit-search-cancel-button,
 input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+/* Bottom navigation: the room it takes, for the page and anything floating above it. */
+@media (width < 64rem) {
+  html:has([data-tk-tab-bar]) { --tab-bar-space: calc(var(--tab-bar-height) + env(safe-area-inset-bottom)); }
+  html:has([data-tk-tab-bar]) body { padding-bottom: var(--tab-bar-space); }
+}
+
+/* Modal as a bottom sheet. */
+.tk-dialog[data-sheet][open] { animation-name: tk-sheet-in; }
+.tk-dialog[data-sheet][data-closing] { animation-name: tk-sheet-out; }
+@keyframes tk-sheet-in { from { transform: translateY(100%); } }
+@keyframes tk-sheet-out { to { transform: translateY(100%); } }
