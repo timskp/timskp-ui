@@ -32,8 +32,8 @@ const { items, label, class: className = '' } = Astro.props
             {...item.attrs}
             aria-current={item.active ? 'page' : undefined}
             class:list={[
-              'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-start gap-1 border-0 bg-transparent px-1 pt-[calc((var(--tab-bar-height)-2.125rem)/2)] transition-[color,background-color,transform] active:scale-95 active:bg-muted',
-              'before:absolute before:inset-x-4 before:-top-px before:h-0.5 before:bg-accent before:transition-transform',
+              'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-start gap-1 border-0 bg-transparent px-1 pt-[calc((var(--tab-bar-height)-2.125rem)/2)] active:bg-muted',
+              'before:absolute before:inset-x-4 before:-top-px before:h-0.5 before:bg-accent',
               'text-fg-muted before:scale-x-0 aria-[current=page]:text-accent aria-[current=page]:before:scale-x-100',
             ]}
           >

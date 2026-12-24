@@ -56,13 +56,22 @@
   }
 }
 
-/* Cross-document view transitions */
-@view-transition { navigation: auto; }
-/* The phone tab bar stays put and in front while one page replaces the other. */
-.tk-tab-bar { view-transition-name: tk-tab-bar; }
-::view-transition-group(tk-tab-bar) { z-index: 100; animation: none; }
-::view-transition-old(tk-tab-bar) { display: none; }
-::view-transition-new(tk-tab-bar) { animation: none; }
+/* Cross-document view transitions, on wide screens only: on phones a page change is instant. */
+@media (min-width: 64rem) {
+  @view-transition { navigation: auto; }
+}
+
+/* Phones: nothing moves on a page change or in the bottom bar. */
+@media (max-width: 63.99rem) {
+  /* A smooth scroll here would also animate the position restored by "back". */
+  html { scroll-behavior: auto !important; }
+  .tk-tab-bar, .tk-tab-bar *, .tk-tab-bar *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* 1ms, not none: Modal waits for the end of the animation to close. */
+  .tk-dialog[data-sheet][open], .tk-dialog[data-sheet][data-closing] { animation-duration: 1ms !important; }
+}
 
 /* Theme switch (class set by ThemeToggle): one snapshot of the screen fades into the other.
    Only what animates its own color, or is snapshotted apart, is matched: a `*` rule would make the

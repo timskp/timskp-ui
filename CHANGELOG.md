@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0
+- Phones: no page transitions, no smooth scrolling, no motion in `TabBar` or bottom sheets.
+
 ## 0.13.2
 - `ThemeToggle`: shorter pause before the theme changes on long pages.
 
