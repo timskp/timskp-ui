@@ -90,10 +90,13 @@ html.theme-transitioning *::after {
   .frame::before, .tick-card::before { top: -1px; left: -1px; border-top: 1px solid var(--color-tick); border-left: 1px solid var(--color-tick); }
   .frame::after, .tick-card::after { right: -1px; bottom: -1px; border-right: 1px solid var(--color-tick); border-bottom: 1px solid var(--color-tick); }
 
-  .frame:hover::before, .frame:hover::after, .tick-card:hover::before, .tick-card:hover::after {
-    width: 10px;
-    height: 10px;
-    border-color: var(--color-tick-hover);
+  /* Hover only where a pointer can hover: a tap must not leave it stuck on. */
+  @media (hover: hover) {
+    .frame:hover::before, .frame:hover::after, .tick-card:hover::before, .tick-card:hover::after {
+      width: 10px;
+      height: 10px;
+      border-color: var(--color-tick-hover);
+    }
   }
 
   .tick-card-accent::before, .tick-card-accent::after { border-color: var(--color-tick-accent); }
@@ -147,8 +150,12 @@ textarea:-webkit-autofill {
 .tk-arrow[data-dir='up-right'] { --oy: -100%; }
 .tk-arrow > svg { transition: transform var(--duration-base) var(--ease-out); }
 .tk-arrow > svg:last-child { position: absolute; inset: 0; transform: translate(calc(var(--ox) * -1), calc(var(--oy) * -1)); }
-:is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:first-child { transform: translate(var(--ox), var(--oy)); }
-:is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:last-child { transform: translate(0, 0); }
+:is(a, button, [role='button'], .group):focus-visible .tk-arrow > svg:first-child { transform: translate(var(--ox), var(--oy)); }
+:is(a, button, [role='button'], .group):focus-visible .tk-arrow > svg:last-child { transform: translate(0, 0); }
+@media (hover: hover) {
+  :is(a, button, [role='button'], .group):hover .tk-arrow > svg:first-child { transform: translate(var(--ox), var(--oy)); }
+  :is(a, button, [role='button'], .group):hover .tk-arrow > svg:last-child { transform: translate(0, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .tk-arrow > svg { transition: none; }
   :is(a, button, [role='button'], .group):is(:hover, :focus-visible) .tk-arrow > svg:first-child { transform: none; }

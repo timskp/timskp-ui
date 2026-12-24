@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.3
+- `Select`: the menu stays inside the screen wherever the trigger is, and counts the phone tab bar before opening downwards.
+- Touch screens: no more hover effects stuck after a tap (card corners, arrow icon, `Select` focus border).
+
 ## 0.12.2
 - `Wordmark`: the metal asset is 1920px wide (75 KB instead of 270 KB).
 

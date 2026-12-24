@@ -20,7 +20,7 @@ interface Props {
   placeholder?: string
   required?: boolean
   disabled?: boolean
-  /** Compact trigger for toolbars (h-9, text-xs); the menu aligns to the right edge. */
+  /** Compact trigger for toolbars (h-9, text-xs); the menu aligns to the right edge when it fits there. */
   compact?: boolean
   /** Accessible name when there is no visible label (toolbars). */
   ariaLabel?: string
@@ -58,7 +58,7 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
       data-tk-select-trigger
       class:list={[
         'flex w-full cursor-pointer items-center justify-between gap-2 border bg-bg text-left font-sans text-fg',
-        'hover:border-border-strong focus:border-accent focus:outline-none focus-visible:shadow-glow',
+        'hover:border-border-strong focus:outline-none pointer-fine:focus:border-accent focus-visible:border-accent focus-visible:shadow-glow',
         'disabled:cursor-not-allowed disabled:opacity-50',
         compact ? 'h-9 px-3 text-xs' : 'h-10 px-3 text-sm',
         error ? 'border-destructive' : 'border-border-strong',
@@ -133,11 +133,30 @@ const describedBy = [hint && !error ? `${id}-hint` : '', error ? `${id}-error` :
     r.dataset.open = 'true'
     trigger.setAttribute('aria-expanded', 'true')
     menu.removeAttribute('data-placement')
-    const rect = menu.getBoundingClientRect()
-    const roomBelow = window.innerHeight - trigger.getBoundingClientRect().bottom
-    const roomAbove = trigger.getBoundingClientRect().top
-    if (rect.height > roomBelow && roomAbove > roomBelow) menu.setAttribute('data-placement', 'top')
+    fit(trigger, menu)
     setActive(r, options.find((o) => o.getAttribute('aria-selected') === 'true') ?? enabled(r)[0])
+  }
+
+  // Keeps the menu on screen wherever the trigger sits: slides it sideways inside the viewport and
+  // opens it upwards when the room below (minus the phone tab bar) is too short.
+  function fit(trigger: HTMLElement, menu: HTMLElement) {
+    const gap = 8
+    menu.style.left = menu.style.right = menu.style.width = menu.style.maxWidth = ''
+    const anchor = trigger.getBoundingClientRect()
+    const viewport = document.documentElement.clientWidth
+    menu.style.maxWidth = `${viewport - gap * 2}px`
+    const width = menu.offsetWidth
+    const start = trigger.parentElement!.getBoundingClientRect().left + menu.offsetLeft
+    const left = Math.max(gap, Math.min(start, viewport - gap - width))
+    if (Math.abs(left - start) > 0.5) {
+      // Fixing the width first: moving one edge must not stretch the menu.
+      menu.style.width = `${width}px`
+      menu.style.left = `${left - trigger.parentElement!.getBoundingClientRect().left}px`
+      menu.style.right = 'auto'
+    }
+    const tabBar = document.querySelector<HTMLElement>('[data-tk-tab-bar]')?.offsetHeight ?? 0
+    const roomBelow = window.innerHeight - tabBar - anchor.bottom
+    if (menu.offsetHeight > roomBelow && anchor.top > roomBelow) menu.setAttribute('data-placement', 'top')
   }
 
   function close(r: HTMLElement) {
