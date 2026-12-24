@@ -475,9 +475,12 @@ if (!window.__timskpConsentLoaded) {
 
     const mount = () => {
       if (!document.getElementById(HOST_ID)) document.body.appendChild(host)
-      if (!initialConsent) setTimeout(() => show(banner), 400)
+      // Read again: a page rendered ahead may be shown after the choice was already made.
+      if (!initialConsent && !readSavedConsent()) setTimeout(() => show(banner), 400)
     }
-    if (document.body) mount()
+    // A page rendered ahead (speculation rules) only mounts once it is really shown.
+    if (document.prerendering) document.addEventListener('prerenderingchange', mount, { once: true })
+    else if (document.body) mount()
     else document.addEventListener('DOMContentLoaded', mount, { once: true })
 
     window.timskpOpenCookiePreferences = openModal

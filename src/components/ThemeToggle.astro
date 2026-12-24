@@ -20,16 +20,25 @@ const { storageKey = 'timskp-theme', label = 'Toggle light/dark theme' } = Astro
   const btn = document.querySelector<HTMLElement>('[data-tk-theme-toggle]')
   const key = btn?.dataset.storageKey || 'timskp-theme'
   const root = document.documentElement
-  const apply = (theme: 'light' | 'dark', animate: boolean) => {
-    if (animate) {
-      root.classList.add('theme-transitioning')
-      setTimeout(() => root.classList.remove('theme-transitioning'), 240)
-    }
+  const paint = (theme: 'light' | 'dark') => {
     root.dataset.theme = theme
     btn?.setAttribute('aria-pressed', String(theme === 'light'))
     // theme-color follows the --color-bg token instead of a hard-coded value
     const bg = getComputedStyle(root).getPropertyValue('--color-bg').trim()
     if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
+  }
+  // The whole screen changes in one cross-fade. Without it (or with reduced motion) it changes at once:
+  // never element by element, each on its own timing.
+  const apply = (theme: 'light' | 'dark', animate: boolean) => {
+    if (!animate) return paint(theme)
+    root.classList.add('theme-switching')
+    const done = () => root.classList.remove('theme-switching')
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      paint(theme)
+      requestAnimationFrame(() => requestAnimationFrame(done))
+      return
+    }
+    document.startViewTransition(() => paint(theme)).finished.finally(done)
   }
   const current = () => (root.dataset.theme === 'light' ? 'light' : 'dark')
   apply(current(), false)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+- `ThemeToggle`: the whole screen changes in one cross-fade (`theme-switching` replaces `theme-transitioning`).
+- `TabBar`: the tapped destination is marked at once.
+- Cookie banner waits for a prerendered page to be shown.
+
 ## 0.12.4
 - `TabBar` stays fixed and in front during page transitions.
 - `Icon`: `sliders`.

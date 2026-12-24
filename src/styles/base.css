@@ -64,12 +64,18 @@
 ::view-transition-old(tk-tab-bar) { display: none; }
 ::view-transition-new(tk-tab-bar) { animation: none; }
 
-/* Cross-fade while the user toggles the theme (class set by ThemeToggle) */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
-  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, fill 220ms ease !important;
+/* Theme switch (class set by ThemeToggle): one snapshot of the screen fades into the other. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  view-transition-name: none !important;
+}
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: linear;
 }
 
 /* Signature corner-marked panel */
@@ -172,7 +178,7 @@ textarea:-webkit-autofill {
   a, button, [role='option'], [role='button'], summary, input, textarea, select,
   .tk-faq-panel, .tk-collapse, .tk-menu,
   .frame, .frame::before, .frame::after, .tick-card, .tick-card::before, .tick-card::after,
-  html.theme-transitioning, html.theme-transitioning *, html.theme-transitioning *::before, html.theme-transitioning *::after {
+  html.theme-transitioning {
     transition: none !important;
     animation: none !important;
   }
