@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.4
+- `TabBar` stays fixed and in front during page transitions.
+- `Icon`: `sliders`.
+
 ## 0.12.3
 - `Select`: the menu stays inside the screen wherever the trigger is, and counts the phone tab bar before opening downwards.
 - Touch screens: no more hover effects stuck after a tap (card corners, arrow icon, `Select` focus border).

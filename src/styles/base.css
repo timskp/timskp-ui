@@ -58,6 +58,11 @@
 
 /* Cross-document view transitions */
 @view-transition { navigation: auto; }
+/* The phone tab bar stays put and in front while one page replaces the other. */
+.tk-tab-bar { view-transition-name: tk-tab-bar; }
+::view-transition-group(tk-tab-bar) { z-index: 100; animation: none; }
+::view-transition-old(tk-tab-bar) { display: none; }
+::view-transition-new(tk-tab-bar) { animation: none; }
 
 /* Cross-fade while the user toggles the theme (class set by ThemeToggle) */
 html.theme-transitioning,
