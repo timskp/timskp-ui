@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.2
+- `Wordmark`: the metal asset is 1920px wide (75 KB instead of 270 KB).
+
 ## 0.12.0
 - `TabBar`: bottom navigation for phones; `--tab-bar-height` / `--tab-bar-space`, and the cookie banner sits above it.
 - `Modal` `sheet`: opens from the bottom.
