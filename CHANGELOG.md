@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.0
+- `TabBar` rebuilt: constant height, no safe-area sizing, room reserved without `:has`. Put it first in `<body>` and drop `viewport-fit=cover`.
+
 ## 0.14.0
 - Phones: no page transitions, no smooth scrolling, no motion in `TabBar` or bottom sheets.
 

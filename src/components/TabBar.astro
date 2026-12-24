@@ -2,8 +2,13 @@
 /**
  * App-style bottom navigation for phones and tablets (hidden from `lg`). An item with `href` is a
  * link, one without is a button: pass what it opens in `attrs` (e.g. data-tk-modal-open). Each
- * item's icon goes in a slot named after its id. While the bar is on the page, `--tab-bar-space`
- * holds the height it takes, so floating things (cookie banner, widgets) can sit above it.
+ * item's icon goes in a slot named after its id.
+ *
+ * Put it FIRST in <body>: it is then painted with the first piece of the page, not after all of the
+ * content. Its height is a constant (`--tab-bar-height`), and `--tab-bar-space` holds the room it
+ * takes so floating things (cookie banner, widgets) can sit above it. Do not set
+ * `viewport-fit=cover` on the page: the browser's bottom safe area changes while its own bars show
+ * and hide, and anything sized by it jumps.
  */
 export interface TabBarItem {
   id: string
@@ -20,9 +25,9 @@ interface Props {
 const { items, label, class: className = '' } = Astro.props
 ---
 
-<nav data-tk-tab-bar aria-label={label} class:list={['tk-tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden', className]}>
+<nav data-tk-tab-bar aria-label={label} class:list={['tk-tab-bar fixed inset-x-0 bottom-0 z-40 box-border h-(--tab-bar-height) border-t border-border bg-bg lg:hidden', className]}>
   <!-- Columns and icon position are fixed up front, so nothing slides while the page is still arriving. -->
-  <ul class="m-0 grid h-(--tab-bar-height) list-none items-stretch p-0" style={`grid-template-columns: repeat(${items.length}, minmax(0, 1fr))`}>
+  <ul class="m-0 grid h-full list-none items-stretch p-0" style={`grid-template-columns: repeat(${items.length}, minmax(0, 1fr))`}>
     {items.map((item) => {
       const Tag = item.href ? 'a' : 'button'
       return (
@@ -63,3 +68,15 @@ const { items, label, class: className = '' } = Astro.props
     addEventListener('pageshow', (e) => e.persisted && mark(current))
   }
 </script>
+
+<!-- Bundled with the page's CSS, so the room is reserved from the first paint. -->
+<style is:global>
+  @media (width < 64rem) {
+    :root {
+      --tab-bar-space: var(--tab-bar-height);
+    }
+    body {
+      padding-bottom: var(--tab-bar-space);
+    }
+  }
+</style>
