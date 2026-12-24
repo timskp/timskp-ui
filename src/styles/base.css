@@ -64,12 +64,16 @@
 ::view-transition-old(tk-tab-bar) { display: none; }
 ::view-transition-new(tk-tab-bar) { animation: none; }
 
-/* Theme switch (class set by ThemeToggle): one snapshot of the screen fades into the other. */
-html.theme-switching,
-html.theme-switching *,
-html.theme-switching *::before,
-html.theme-switching *::after {
+/* Theme switch (class set by ThemeToggle): one snapshot of the screen fades into the other.
+   Only what animates its own color, or is snapshotted apart, is matched: a `*` rule would make the
+   browser restyle every element twice and delay the switch on long pages. */
+html.theme-switching :is(a, button, input, textarea, select, summary, label, [role='button'], [role='option'], [class*='transition'], .frame, .tick-card),
+html.theme-switching :is(.frame, .tick-card, [class*='before:transition'], [class*='after:transition'])::before,
+html.theme-switching :is(.frame, .tick-card, [class*='before:transition'], [class*='after:transition'])::after,
+html.theme-switching :is(a, button, label, [role='button']) * {
   transition: none !important;
+}
+html.theme-switching :is(.tk-tab-bar, [class*='-vt']) {
   view-transition-name: none !important;
 }
 html.theme-switching::view-transition-old(root),

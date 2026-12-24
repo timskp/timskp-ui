@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.2
+- `ThemeToggle`: shorter pause before the theme changes on long pages.
+
 ## 0.13.1
 - `TabBar`: items no longer move while the page is still loading.
 
