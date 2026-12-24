@@ -1,6 +1,6 @@
 {
   "name": "@timskp/timui",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "timui, the timskp design system: CSS tokens, base styles and Astro components shared by timlib, timtools and timsuite.",
   "type": "module",
   "private": true,

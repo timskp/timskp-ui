@@ -21,7 +21,8 @@ const { items, label, class: className = '' } = Astro.props
 ---
 
 <nav data-tk-tab-bar aria-label={label} class:list={['tk-tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden', className]}>
-  <ul class="m-0 flex h-(--tab-bar-height) list-none items-stretch p-0">
+  <!-- Columns and icon position are fixed up front, so nothing slides while the page is still arriving. -->
+  <ul class="m-0 grid h-(--tab-bar-height) list-none items-stretch p-0" style={`grid-template-columns: repeat(${items.length}, minmax(0, 1fr))`}>
     {items.map((item) => {
       const Tag = item.href ? 'a' : 'button'
       return (
@@ -31,7 +32,7 @@ const { items, label, class: className = '' } = Astro.props
             {...item.attrs}
             aria-current={item.active ? 'page' : undefined}
             class:list={[
-              'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 border-0 bg-transparent px-1 transition-[color,background-color,transform] active:scale-95 active:bg-muted',
+              'relative flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-start gap-1 border-0 bg-transparent px-1 pt-[calc((var(--tab-bar-height)-2.125rem)/2)] transition-[color,background-color,transform] active:scale-95 active:bg-muted',
               'before:absolute before:inset-x-4 before:-top-px before:h-0.5 before:bg-accent before:transition-transform',
               'text-fg-muted before:scale-x-0 aria-[current=page]:text-accent aria-[current=page]:before:scale-x-100',
             ]}

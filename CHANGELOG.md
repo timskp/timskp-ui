@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.1
+- `TabBar`: items no longer move while the page is still loading.
+
 ## 0.13.0
 - `ThemeToggle`: the whole screen changes in one cross-fade (`theme-switching` replaces `theme-transitioning`).
 - `TabBar`: the tapped destination is marked at once.
